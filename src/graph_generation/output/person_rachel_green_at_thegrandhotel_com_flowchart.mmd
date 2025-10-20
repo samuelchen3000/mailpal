@@ -1,0 +1,28 @@
+graph TD
+    START([Rachel Green's Tasks])
+
+    %% LLM-Generated Next Steps
+    llm_task_person_rachel_green_at_thegrandhotel_com_0["Coordinate with James to finalize meeting details\n💡 Ensuring James is prepared ..."]:::llm
+    llm_task_person_rachel_green_at_thegrandhotel_com_1["Confirm and place order for white roses and euc...\n💡 Securing the floral arrange..."]:::llm
+    llm_task_person_rachel_green_at_thegrandhotel_com_2["Check in with person_excited on the progress of...\n💡 Monitoring the overall proj..."]:::llm
+
+    %% Medium Priority
+    task_3a2ac486["see this come together"]
+    task_28a50a0d["Fresh flowers will be white roses and eucalyptu..."]
+    task_07a7e0d5["Our event coordinator James will meet you there."]
+    task_805e90e9["meet you there"]
+
+    %% Connections
+    START -.-> llm_task_person_rachel_green_at_thegrandhotel_com_0
+    START -.-> llm_task_person_rachel_green_at_thegrandhotel_com_1
+    START -.-> llm_task_person_rachel_green_at_thegrandhotel_com_2
+    START --> task_3a2ac486
+    START --> task_28a50a0d
+    START --> task_07a7e0d5
+    START --> task_805e90e9
+
+    %% Styling
+    classDef high fill:#ff6b6b,stroke:#333,stroke-width:2px
+    classDef low fill:#51cf66,stroke:#333,stroke-width:2px
+    classDef completed fill:#a0a0a0,stroke:#333,stroke-width:1px
+    classDef llm fill:#9775fa,stroke:#5f3dc4,stroke-width:3px,color:#fff

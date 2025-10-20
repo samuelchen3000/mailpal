@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Task Network</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card.highlight {
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            color: white;
+            border: none;
+        }
+        
+        .stat-card.urgent {
+            background: linear-gradient(135deg, #fc8181 0%, #f56565 100%);
+            color: white;
+            border: none;
+        }
+        
+        .stat-value {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+        
+        .description {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .description p {
+            color: #4a5568;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        
+        .mermaid-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            border-top: 2px solid #e9ecef;
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .timestamp {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #a0aec0;
+        }
+        
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-box {
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            border: 2px solid #333;
+        }
+        
+        .legend-label {
+            font-size: 14px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+    </style>
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: { 
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis',
+                padding: 20
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Complete Task Network</h1>
+            <p>Overview of all people, tasks, and their relationships across the organization</p>
+        </div>
+        
+        <div class="content">
+            
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">69</div>
+                <div class="stat-label">Total Nodes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">26</div>
+                <div class="stat-label">People</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">41</div>
+                <div class="stat-label">Total Tasks</div>
+            </div>
+            <div class="stat-card highlight">
+                <div class="stat-value">41</div>
+                <div class="stat-label">Open Tasks</div>
+            </div>
+            <div class="stat-card urgent">
+                <div class="stat-value">0</div>
+                <div class="stat-label">High Priority</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">47</div>
+                <div class="stat-label">Connections</div>
+            </div>
+        </div>
+
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-box" style="background: #4299e1; border-color: #2b6cb0;"></div>
+                    <span class="legend-label">👤 People</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box" style="background: #ff6b6b; border-color: #c92a2a;"></div>
+                    <span class="legend-label">🔴 High Priority</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box" style="background: #ffd93d; border-color: #f59f00;"></div>
+                    <span class="legend-label">🟡 Medium Priority</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box" style="background: #51cf66; border-color: #2f9e44;"></div>
+                    <span class="legend-label">🟢 Low Priority</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box" style="background: #9f7aea; border-color: #6b46c1;"></div>
+                    <span class="legend-label">⭐ Key Person/Hub</span>
+                </div>
+            </div>
+            
+            <div class="mermaid-container">
+                <div class="mermaid">
+graph TD
+    TITLE[Complete Task Network]:::title
+
+    %% People
+    person_sarah_chen_at_sweethavenbakery_com[👤 Sarah Chen]:::person
+    person_mark_johnson_at_flourmill_com[👤 Mark Johnson]:::person
+    person_mark[👤 Mark]:::person
+    person_flour___300[👤 Flour - 300]:::person
+    person_flour___200[👤 Flour - 200]:::person
+    person_sarah_chen[👤 Sarah Chen]:::person
+    person_head_baker[👤 Head Baker]:::person
+    person_sweet_haven[👤 Sweet Haven]:::person
+    person_sarah[👤 Sarah]:::person
+    person_mark_johnson[👤 Mark Johnson]:::person
+    person_david_kim_at_sweethavenbakery_com[👤 David Kim]:::person
+    person_david[👤 David]:::person
+    person_emily_rodriguez_at_sweethavenbakery_com[👤 Emily Rodriguez]:::person
+    person_am___david[👤 Am - David]:::person
+    person_romano[👤 Romano]:::person
+    person_david_kim_operations[👤 David Kim Operations]:::person
+    person_schedule[👤 Schedule]:::person
+    person_lisa_wong_at_sugarsweet_com[👤 Lisa Wong]:::person
+    person_lisa[👤 Lisa]:::person
+    person_lisa_wong[👤 Lisa Wong]:::person
+    person_alex_thompson[👤 Alex Thompson]:::person
+    person_flour_mill[👤 Flour Mill]:::person
+    person_rachel_green_at_thegrandhotel_com[👤 Rachel Green]:::person
+    person_stevens[👤 Stevens]:::person
+    person_james[👤 James]:::person
+    person_rachel_green_events[👤 Rachel Green Events]:::person
+
+    %% Medium Priority Tasks
+    task_2fba4bab["place a large order"]:::medium
+    task_66dc5de4["please confirm availability for:"]:::medium
+    task_4862bfa5["pricing and if you can accommodate th..."]:::medium
+    task_242d4535["We're gearing up for our holiday seas..."]:::medium
+    task_50418eea["Can you please confirm availability f..."]:::medium
+    task_806c359b["and I'll get the paperwork started"]:::medium
+    task_ffc3fcf2["hear from you"]:::medium
+    task_0b1d4992["definitely handle that order"]:::medium
+    task_9ba8acfe["process this invoice when it comes th..."]:::medium
+    task_3d492e1e["proceed with the order"]:::medium
+
+    %% Relationships
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_2fba4bab
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_66dc5de4
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_4862bfa5
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_242d4535
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_50418eea
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_9ba8acfe
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_3d492e1e
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_ebdb37fd
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_d0e55c58
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_150c2786
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_6693b0f0
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_6529798d
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_e6cc75e0
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_988b61d1
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_04890f9d
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_cf7d9e4c
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_491a2aca
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_895c06a0
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_afc67dd6
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_8b2a2155
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_916e0be7
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_2222ba08
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_ef4bb152
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_ac040f4e
+    person_sarah_chen_at_sweethavenbakery_com -->|assigns| task_8b0b12e1
+    person_mark_johnson_at_flourmill_com -->|assigns| task_806c359b
+    person_mark_johnson_at_flourmill_com -->|assigns| task_ffc3fcf2
+    person_mark_johnson_at_flourmill_com -->|assigns| task_0b1d4992
+    person_david_kim_at_sweethavenbakery_com -->|assigns| task_59147365
+    person_david_kim_at_sweethavenbakery_com -->|assigns| task_c79f3df5
+    person_david_kim_at_sweethavenbakery_com -->|assigns| task_fe175ea6
+    person_david_kim_at_sweethavenbakery_com -->|assigns| task_59bfbfb6
+    person_emily_rodriguez_at_sweethavenbakery_com -->|assigns| task_cb4f59e8
+    person_emily_rodriguez_at_sweethavenbakery_com -->|assigns| task_992f990a
+    person_emily_rodriguez_at_sweethavenbakery_com -->|assigns| task_873d626d
+    person_emily_rodriguez_at_sweethavenbakery_com -->|assigns| task_b56b84cf
+    person_lisa_wong_at_sugarsweet_com -->|assigns| task_d19aa101
+    person_rachel_green_at_thegrandhotel_com -->|assigns| task_805e90e9
+    person_rachel_green_at_thegrandhotel_com -->|assigns| task_3a2ac486
+    person_rachel_green_at_thegrandhotel_com -->|assigns| task_07a7e0d5
+    person_rachel_green_at_thegrandhotel_com -->|assigns| task_28a50a0d
+    task_d0e55c58 --> person_david
+    task_cb4f59e8 --> person_sarah
+    task_895c06a0 --> person_david
+    task_873d626d --> person_david
+    task_ef4bb152 --> person_david
+    task_805e90e9 --> person_james
+
+    %% Styling
+    classDef title fill:#667eea,stroke:#764ba2,stroke-width:3px,color:#fff,font-size:18px
+    classDef person fill:#4299e1,stroke:#2b6cb0,stroke-width:2px,color:#fff
+    classDef high fill:#ff6b6b,stroke:#c92a2a,stroke-width:2px
+    classDef medium fill:#ffd93d,stroke:#f59f00,stroke-width:1px
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div>Generated by MAILPAL Graph Pipeline</div>
+            <div class="timestamp">Generated: 2025-10-18 17:21:57</div>
+        </div>
+    </div>
+</body>
+</html>

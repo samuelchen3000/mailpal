@@ -1,0 +1,26 @@
+graph TD
+    START([Mark Johnson's Tasks])
+
+    %% LLM-Generated Next Steps
+    llm_task_person_mark_johnson_at_flourmill_com_0["Initiate the paperwork process\n💡 Starting the paperwork earl..."]:::llm
+    llm_task_person_mark_johnson_at_flourmill_com_1["Follow up with person_we to ensure the order is...\n💡 Confirming that person_we i..."]:::llm
+    llm_task_person_mark_johnson_at_flourmill_com_2["Reach out to person_good for updates on their task\n💡 Maintaining communication w..."]:::llm
+
+    %% Medium Priority
+    task_806c359b["and I'll get the paperwork started\nDue: 2025-10-08"]
+    task_0b1d4992["definitely handle that order\nDue: 2025-10-08"]
+    task_ffc3fcf2["hear from you\nDue: 2025-10-08"]
+
+    %% Connections
+    START -.-> llm_task_person_mark_johnson_at_flourmill_com_0
+    START -.-> llm_task_person_mark_johnson_at_flourmill_com_1
+    START -.-> llm_task_person_mark_johnson_at_flourmill_com_2
+    START --> task_806c359b
+    START --> task_0b1d4992
+    START --> task_ffc3fcf2
+
+    %% Styling
+    classDef high fill:#ff6b6b,stroke:#333,stroke-width:2px
+    classDef low fill:#51cf66,stroke:#333,stroke-width:2px
+    classDef completed fill:#a0a0a0,stroke:#333,stroke-width:1px
+    classDef llm fill:#9775fa,stroke:#5f3dc4,stroke-width:3px,color:#fff

@@ -1,0 +1,285 @@
+{
+    "emails": [
+      {
+        "message_id": "001",
+        "from": "sarah.chen@sweethavenbakery.com",
+        "to": ["mark.johnson@flourmill.com"],
+        "cc": [],
+        "subject": "Urgent: Flour Order for Holiday Rush",
+        "date": "2025-10-01T09:15:00",
+        "body": "Hi Mark,\n\nHope you're doing well! We're gearing up for our holiday season and need to place a large order.\n\nCan you please confirm availability for:\n- 500 lbs all-purpose flour\n- 300 lbs bread flour\n- 200 lbs whole wheat flour\n\nWe'll need delivery by October 10th at the latest. Let me know pricing and if you can accommodate this volume.\n\nThanks!\nSarah Chen\nHead Baker, Sweet Haven Bakery",
+        "thread_id": "thread_001",
+        "in_reply_to": null
+      },
+      {
+        "message_id": "002",
+        "from": "mark.johnson@flourmill.com",
+        "to": ["sarah.chen@sweethavenbakery.com"],
+        "cc": [],
+        "subject": "Re: Urgent: Flour Order for Holiday Rush",
+        "date": "2025-10-01T14:30:00",
+        "body": "Hi Sarah,\n\nGood to hear from you! We can definitely handle that order.\n\nPricing:\n- All-purpose flour: $0.85/lb = $425\n- Bread flour: $0.95/lb = $285\n- Whole wheat: $1.10/lb = $220\nTotal: $930\n\nI can get this delivered by October 8th. Would that work? Let me know and I'll get the paperwork started.\n\nBest,\nMark Johnson\nSales Manager, Flour Mill Co.",
+        "thread_id": "thread_001",
+        "in_reply_to": "001"
+      },
+      {
+        "message_id": "003",
+        "from": "sarah.chen@sweethavenbakery.com",
+        "to": ["mark.johnson@flourmill.com"],
+        "cc": ["david.kim@sweethavenbakery.com"],
+        "subject": "Re: Urgent: Flour Order for Holiday Rush",
+        "date": "2025-10-01T15:45:00",
+        "body": "Perfect! October 8th works great.\n\n@David - can you process this invoice when it comes through? Approval code: SHB-2025-087\n\nMark - please proceed with the order. Deliver to our main warehouse at 123 Baker Street.\n\nSarah",
+        "thread_id": "thread_001",
+        "in_reply_to": "002"
+      },
+      {
+        "message_id": "004",
+        "from": "david.kim@sweethavenbakery.com",
+        "to": ["sarah.chen@sweethavenbakery.com", "emily.rodriguez@sweethavenbakery.com"],
+        "cc": [],
+        "subject": "Weekly Baking Schedule - Oct 7-13",
+        "date": "2025-10-02T08:00:00",
+        "body": "Team,\n\nHere's our baking schedule for next week:\n\nMonday (Oct 7):\n- 200 sourdough loaves (Emily lead)\n- 150 croissants (Sarah supervising)\n- 100 baguettes (prep for Tuesday delivery)\n\nTuesday (Oct 8):\n- Flour delivery arriving 8 AM - David coordinating\n- 300 dinner rolls for Romano's Restaurant\n- 80 cinnamon rolls\n\nWednesday (Oct 9):\n- 250 sourdough loaves\n- 120 focaccia\n- Special order: 50 custom cakes (wedding) - need all hands\n\nThursday (Oct 10):\n- 180 sourdough loaves\n- 200 croissants\n- Inventory check before weekend\n\nFriday (Oct 11):\n- 300 sourdough loaves (big demand day)\n- 250 croissants\n- 150 baguettes\n\nACTION ITEMS:\n- Emily: Confirm wedding cake design with bride by Oct 5\n- Sarah: Review new assistant baker applications by Oct 4\n- David: Update supplier payment system before flour delivery\n\nLet me know if anyone has conflicts or concerns.\n\nDavid Kim\nOperations Manager",
+        "thread_id": "thread_002",
+        "in_reply_to": null
+      },
+      {
+        "message_id": "005",
+        "from": "emily.rodriguez@sweethavenbakery.com",
+        "to": ["david.kim@sweethavenbakery.com"],
+        "cc": ["sarah.chen@sweethavenbakery.com"],
+        "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+        "date": "2025-10-02T10:30:00",
+        "body": "David,\n\nSchedule looks good! Quick question on the wedding cakes - do we have enough fondant and decorating supplies? I want to make sure we're not scrambling on Wednesday.\n\nAlso, I'll need Sarah's help on the sourdough on Monday since I'll be leading that batch. Can we sync up Sunday evening to prep the starters?\n\n@Sarah - are you available Sunday around 6 PM?\n\nEmily Rodriguez\nPastry Chef",
+        "thread_id": "thread_002",
+        "in_reply_to": "004"
+      },
+      {
+        "message_id": "006",
+        "from": "sarah.chen@sweethavenbakery.com",
+        "to": ["lisa.wong@sugarsweet.com"],
+        "cc": [],
+        "subject": "Sugar and Chocolate Order",
+        "date": "2025-10-03T11:20:00",
+        "body": "Hi Lisa,\n\nWe need to stock up for the holiday season. Can you quote us on:\n\n- 100 lbs granulated sugar\n- 50 lbs brown sugar\n- 30 lbs powdered sugar\n- 20 lbs dark chocolate chips\n- 15 lbs milk chocolate chips\n- 10 lbs cocoa powder\n\nWhat's your lead time on this? We'd ideally like delivery by mid-October.\n\nThanks,\nSarah",
+        "thread_id": "thread_003",
+        "in_reply_to": null
+      },
+      {
+        "message_id": "007",
+        "from": "lisa.wong@sugarsweet.com",
+        "to": ["sarah.chen@sweethavenbakery.com"],
+        "cc": [],
+        "subject": "Re: Sugar and Chocolate Order",
+        "date": "2025-10-03T16:45:00",
+        "body": "Hi Sarah!\n\nHere's your quote:\n\nSUGARS:\n- Granulated (100 lbs): $65\n- Brown (50 lbs): $45\n- Powdered (30 lbs): $38\n\nCHOCOLATE/COCOA:\n- Dark choc chips (20 lbs): $120\n- Milk choc chips (15 lbs): $95\n- Cocoa powder (10 lbs): $75\n\nTotal: $438\n\nI can deliver by October 12th. Would that work? We're running a bit behind due to supplier delays, but I can prioritize your order if you need it sooner.\n\nBest,\nLisa Wong\nSugar Sweet Supplies",
+        "thread_id": "thread_003",
+        "in_reply_to": "006"
+      },
+      {
+        "message_id": "008",
+        "from": "sarah.chen@sweethavenbakery.com",
+        "to": ["emily.rodriguez@sweethavenbakery.com", "david.kim@sweethavenbakery.com"],
+        "cc": [],
+        "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+        "date": "2025-10-03T09:15:00",
+        "body": "Emily - Yes, Sunday at 6 PM works for me! I'll bring the starter cultures.\n\nOn the fondant question, I think we're okay but let me check inventory tomorrow and confirm. @David can you add \"check decorating supplies inventory\" to my todo list?\n\nAlso, I reviewed the assistant baker applications. I think we should interview two candidates:\n- Jennifer Martinez (5 years experience)\n- Alex Thompson (culinary school graduate, 2 years experience)\n\nCan we schedule interviews for next Thursday afternoon?\n\nSarah",
+        "thread_id": "thread_002",
+        "in_reply_to": "005"
+      },
+      {
+        "message_id": "009",
+        "from": "david.kim@sweethavenbakery.com",
+        "to": ["sarah.chen@sweethavenbakery.com", "emily.rodriguez@sweethavenbakery.com"],
+        "cc": [],
+        "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+        "date": "2025-10-03T14:00:00",
+        "body": "Got it Sarah! Added to your task list.\n\nEmily - I checked with our supplier, we have enough fondant but we're low on piping bags and tips. I'll order more today for Wednesday delivery.\n\nInterview scheduling: How about Thursday Oct 10 at 2 PM and 3:30 PM? That gives us time between the morning bake and evening prep.\n\nAlso FYI - Mark from Flour Mill just confirmed our delivery is locked in for Tuesday Oct 8 at 8 AM sharp. I'll be there to receive it.\n\nDavid",
+        "thread_id": "thread_002",
+        "in_reply_to": "008"
+      },
+      {
+        "message_id": "010",
+        "from": "emily.rodriguez@sweethavenbakery.com",
+        "to": ["rachel.green@thegrandhotel.com"],
+        "cc": ["david.kim@sweethavenbakery.com"],
+        "subject": "Wedding Cake - Stevens/Martinez Wedding",
+        "date": "2025-10-04T10:30:00",
+        "body": "Hi Rachel,\n\nFollowing up on the wedding cake order for the Stevens/Martinez wedding on October 12th.\n\nConfirmed details:\n- 3-tier cake, serves 150\n- Flavors: Vanilla/raspberry (tier 1), Chocolate/ganache (tier 2), Lemon/blueberry (tier 3)\n- Ivory fondant with gold leaf accents\n- Fresh flower decorations (you're providing flowers)\n- Delivery: Oct 12 at 2 PM to Grand Hotel ballroom\n\nI need final confirmation from the bride on the gold leaf design by tomorrow (Oct 5). Can you have her call me at 555-0123?\n\n@David - this is the special order on our Oct 9 schedule. Marking it high priority.\n\nThanks!\nEmily",
+        "thread_id": "thread_004",
+        "in_reply_to": null
+      },
+      {
+        "message_id": "011",
+        "from": "sarah.chen@sweethavenbakery.com",
+        "to": ["lisa.wong@sugarsweet.com"],
+        "cc": ["david.kim@sweethavenbakery.com"],
+        "subject": "Re: Sugar and Chocolate Order",
+        "date": "2025-10-04T08:45:00",
+        "body": "Hi Lisa,\n\nOctober 12th is cutting it close. Can you do October 11th instead? I can pick it up from your warehouse if that helps.\n\n@David - if Lisa confirms Oct 11, can you coordinate pickup?\n\nSarah",
+        "thread_id": "thread_003",
+        "in_reply_to": "007"
+      },
+      {
+        "message_id": "012",
+        "from": "rachel.green@thegrandhotel.com",
+        "to": ["emily.rodriguez@sweethavenbakery.com"],
+        "cc": [],
+        "subject": "Re: Wedding Cake - Stevens/Martinez Wedding",
+        "date": "2025-10-04T15:20:00",
+        "body": "Hi Emily,\n\nAll confirmed! The bride approved the gold leaf design this morning - she's thrilled with your sketches.\n\nDelivery at 2 PM on Oct 12 works perfectly. We'll have the cake table set up in the east corner of the ballroom. Our event coordinator James will meet you there.\n\nFresh flowers will be white roses and eucalyptus - I'll have them ready for you to arrange when you arrive.\n\nExcited to see this come together!\n\nRachel Green\nEvents Manager, The Grand Hotel",
+        "thread_id": "thread_004",
+        "in_reply_to": "010"
+      },
+      {
+        "message_id": "013",
+        "from": "lisa.wong@sugarsweet.com",
+        "to": ["sarah.chen@sweethavenbakery.com"],
+        "cc": ["david.kim@sweethavenbakery.com"],
+        "subject": "Re: Sugar and Chocolate Order",
+        "date": "2025-10-04T17:00:00",
+        "body": "Sarah,\n\nI can make October 11th work! Warehouse pickup would be great - that actually helps me out.\n\nPickup available anytime between 9 AM - 4 PM at our warehouse: 456 Supply Drive.\n\nInvoice will be ready when you arrive. Looking forward to it!\n\nLisa",
+        "thread_id": "thread_003",
+        "in_reply_to": "011"
+      }
+    ],
+    "metadata": {
+      "total_emails": 13,
+      "date_range": {
+        "start": "2025-10-01",
+        "end": "2025-10-04"
+      },
+      "participants": [
+        {
+          "email": "sarah.chen@sweethavenbakery.com",
+          "name": "Sarah Chen",
+          "role": "Head Baker",
+          "organization": "Sweet Haven Bakery"
+        },
+        {
+          "email": "david.kim@sweethavenbakery.com",
+          "name": "David Kim",
+          "role": "Operations Manager",
+          "organization": "Sweet Haven Bakery"
+        },
+        {
+          "email": "emily.rodriguez@sweethavenbakery.com",
+          "name": "Emily Rodriguez",
+          "role": "Pastry Chef",
+          "organization": "Sweet Haven Bakery"
+        },
+        {
+          "email": "mark.johnson@flourmill.com",
+          "name": "Mark Johnson",
+          "role": "Sales Manager",
+          "organization": "Flour Mill Co."
+        },
+        {
+          "email": "lisa.wong@sugarsweet.com",
+          "name": "Lisa Wong",
+          "role": "Sales Representative",
+          "organization": "Sugar Sweet Supplies"
+        },
+        {
+          "email": "rachel.green@thegrandhotel.com",
+          "name": "Rachel Green",
+          "role": "Events Manager",
+          "organization": "The Grand Hotel"
+        }
+      ],
+      "entities": {
+        "organizations": [
+          "Sweet Haven Bakery",
+          "Flour Mill Co.",
+          "Sugar Sweet Supplies",
+          "The Grand Hotel",
+          "Romano's Restaurant"
+        ],
+        "events": [
+          {
+            "name": "Flour Delivery",
+            "date": "2025-10-08T08:00:00",
+            "location": "Sweet Haven Bakery Warehouse"
+          },
+          {
+            "name": "Wedding Cake Delivery",
+            "date": "2025-10-12T14:00:00",
+            "location": "The Grand Hotel"
+          },
+          {
+            "name": "Job Interviews",
+            "date": "2025-10-10T14:00:00",
+            "location": "Sweet Haven Bakery"
+          },
+          {
+            "name": "Sugar/Chocolate Pickup",
+            "date": "2025-10-11T09:00:00",
+            "location": "Sugar Sweet Supplies Warehouse"
+          }
+        ],
+        "todos": [
+          {
+            "task": "Confirm wedding cake design with bride",
+            "assignee": "Emily Rodriguez",
+            "due_date": "2025-10-05"
+          },
+          {
+            "task": "Review assistant baker applications",
+            "assignee": "Sarah Chen",
+            "due_date": "2025-10-04"
+          },
+          {
+            "task": "Update supplier payment system",
+            "assignee": "David Kim",
+            "due_date": "2025-10-08"
+          },
+          {
+            "task": "Check decorating supplies inventory",
+            "assignee": "Sarah Chen",
+            "due_date": "2025-10-04"
+          },
+          {
+            "task": "Order piping bags and tips",
+            "assignee": "David Kim",
+            "due_date": "2025-10-03"
+          },
+          {
+            "task": "Process invoice for flour order",
+            "assignee": "David Kim",
+            "due_date": "2025-10-08"
+          },
+          {
+            "task": "Coordinate sugar/chocolate pickup",
+            "assignee": "David Kim",
+            "due_date": "2025-10-11"
+          }
+        ],
+        "orders": [
+          {
+            "supplier": "Flour Mill Co.",
+            "items": [
+              "All-purpose flour (500 lbs)",
+              "Bread flour (300 lbs)",
+              "Whole wheat flour (200 lbs)"
+            ],
+            "total": "$930",
+            "delivery_date": "2025-10-08"
+          },
+          {
+            "supplier": "Sugar Sweet Supplies",
+            "items": [
+              "Granulated sugar (100 lbs)",
+              "Brown sugar (50 lbs)",
+              "Powdered sugar (30 lbs)",
+              "Dark chocolate chips (20 lbs)",
+              "Milk chocolate chips (15 lbs)",
+              "Cocoa powder (10 lbs)"
+            ],
+            "total": "$438",
+            "pickup_date": "2025-10-11"
+          }
+        ]
+      }
+    }
+  }

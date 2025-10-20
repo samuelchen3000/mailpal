@@ -1,0 +1,4048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAILPAL - Interactive Task Network</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', Arial, sans-serif;
+            background: #f5f7fa;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        
+        .container {
+            display: flex;
+            height: calc(100vh - 70px);
+        }
+        
+        .sidebar {
+            width: 300px;
+            background: white;
+            border-right: 1px solid #e1e8ed;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e1e8ed;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .sidebar-header h2 {
+            font-size: 16px;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .accordion {
+            list-style: none;
+        }
+        
+        .accordion-item {
+            border-bottom: 1px solid #e1e8ed;
+        }
+        
+        .accordion-header {
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+            user-select: none;
+        }
+        
+        .accordion-header:hover {
+            background: #f8f9fa;
+        }
+        
+        .accordion-header.active {
+            background: #eef2ff;
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .accordion-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+        
+        .person-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .accordion-info {
+            flex: 1;
+        }
+        
+        .person-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .person-email {
+            font-size: 12px;
+            color: #718096;
+        }
+        
+        .accordion-toggle {
+            transition: transform 0.3s;
+        }
+        
+        .accordion-toggle.open {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: #f8f9fa;
+        }
+        
+        .accordion-content.show {
+            max-height: 1000px;
+        }
+        
+        .task-list {
+            padding: 10px 20px 20px 20px;
+        }
+        
+        .task-item {
+            background: white;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            border-left: 4px solid #cbd5e0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .task-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .task-item.high {
+            border-left-color: #ff6b6b;
+        }
+        
+        .task-item.medium {
+            border-left-color: #ffd93d;
+        }
+        
+        .task-item.low {
+            border-left-color: #51cf66;
+        }
+        
+        .task-title {
+            font-size: 13px;
+            color: #2d3748;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .task-meta {
+            display: flex;
+            gap: 10px;
+            font-size: 11px;
+            color: #718096;
+        }
+        
+        .badge {
+            background: #edf2f7;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .badge.high {
+            background: #fed7d7;
+            color: #c53030;
+        }
+        
+        .badge.medium {
+            background: #feebc8;
+            color: #c05621;
+        }
+        
+        .badge.low {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+        
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .tabs {
+            background: white;
+            border-bottom: 2px solid #e1e8ed;
+            display: flex;
+            padding: 0 20px;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            font-weight: 600;
+            color: #718096;
+        }
+        
+        .tab:hover {
+            color: #2d3748;
+        }
+        
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+        
+        .tab-content {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .tab-pane {
+            display: none;
+            height: 100%;
+            width: 100%;
+        }
+        
+        .tab-pane.active {
+            display: block;
+        }
+        
+        #graph-container {
+            width: 100%;
+            height: 100%;
+            background: white;
+            position: relative;
+        }
+        
+        #graph-svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .tooltip {
+            position: absolute;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            pointer-events: none;
+            z-index: 1000;
+            max-width: 300px;
+            display: none;
+        }
+        
+        .tooltip.show {
+            display: block;
+        }
+        
+        .tooltip-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #2d3748;
+        }
+        
+        .tooltip-content {
+            font-size: 12px;
+            color: #718096;
+            line-height: 1.6;
+        }
+        
+        .tooltip-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .tooltip-label {
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        #task-panel {
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .panel-header h2 {
+            font-size: 20px;
+            color: #2d3748;
+        }
+        
+        .filter-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #e1e8ed;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .filter-btn:hover {
+            border-color: #667eea;
+        }
+        
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #e1e8ed;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .task-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #e1e8ed;
+        }
+        
+        .task-table-header {
+            background: #f8f9fa;
+            padding: 15px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #2d3748;
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            border-bottom: 2px solid #e1e8ed;
+        }
+        
+        .task-table-row {
+            padding: 15px;
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 1fr 1fr;
+            gap: 10px;
+            align-items: center;
+            border-bottom: 1px solid #e1e8ed;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .task-table-row:hover {
+            background: #f8f9fa;
+        }
+        
+        .task-table-row:last-child {
+            border-bottom: none;
+        }
+        
+        .task-description {
+            font-size: 13px;
+            color: #2d3748;
+        }
+        
+        .task-priority {
+            text-align: center;
+        }
+        
+        .task-status {
+            text-align: center;
+        }
+        
+        .task-date {
+            font-size: 12px;
+            color: #718096;
+            text-align: center;
+        }
+        
+        .task-person {
+            font-size: 12px;
+            color: #718096;
+            text-align: center;
+        }
+        
+        .flowchart-list {
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .flowchart-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 2px solid #e1e8ed;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .flowchart-item:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .flowchart-info {
+            flex: 1;
+        }
+        
+        .flowchart-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+        
+        .flowchart-email {
+            font-size: 13px;
+            color: #718096;
+        }
+        
+        .flowchart-icon {
+            font-size: 24px;
+        }
+        
+        .node {
+            cursor: pointer;
+        }
+        
+        .node circle {
+            transition: all 0.2s;
+        }
+        
+        .node:hover circle {
+            stroke-width: 3px;
+        }
+        
+        .node text {
+            pointer-events: none;
+            user-select: none;
+        }
+        
+        .link {
+            fill: none;
+            stroke: #cbd5e0;
+            stroke-width: 2px;
+            marker-end: url(#arrowhead);
+        }
+        
+        .link.highlighted {
+            stroke: #667eea;
+            stroke-width: 3px;
+        }
+        
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            gap: 10px;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .control-btn {
+            width: 36px;
+            height: 36px;
+            border: 2px solid #e1e8ed;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .control-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 MAILPAL - Interactive Task Network</h1>
+        <div class="header-actions">
+            <button class="btn btn-secondary" onclick="window.location.href='index.html'">← Dashboard</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Left Sidebar: People Navigator -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>👥 People</h2>
+                <input type="text" class="search-box" id="search-people" placeholder="Search people...">
+            </div>
+            <ul class="accordion" id="people-accordion">
+                <!-- Populated by JavaScript -->
+            </ul>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <div class="tabs">
+                <div class="tab active" data-tab="graph">📊 Network Graph</div>
+                <div class="tab" data-tab="tasks">📋 All Tasks</div>
+                <div class="tab" data-tab="flowcharts">🔍 Person Views</div>
+            </div>
+            
+            <div class="tab-content">
+                <!-- Graph View -->
+                <div class="tab-pane active" id="graph-pane">
+                    <div id="graph-container">
+                        <svg id="graph-svg"></svg>
+                        <div class="controls">
+                            <button class="control-btn" onclick="zoomIn()" title="Zoom In">+</button>
+                            <button class="control-btn" onclick="zoomOut()" title="Zoom Out">−</button>
+                            <button class="control-btn" onclick="resetZoom()" title="Reset">⟲</button>
+                        </div>
+                    </div>
+                    <div class="tooltip" id="tooltip">
+                        <div class="tooltip-title"></div>
+                        <div class="tooltip-content"></div>
+                    </div>
+                </div>
+                
+                <!-- Tasks View -->
+                <div class="tab-pane" id="tasks-pane">
+                    <div id="task-panel">
+                        <div class="panel-header">
+                            <h2>All Tasks</h2>
+                            <select id="sort-tasks" class="filter-btn">
+                                <option value="priority">Sort by Priority</option>
+                                <option value="date">Sort by Due Date</option>
+                                <option value="person">Sort by Person</option>
+                                <option value="status">Sort by Status</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-controls">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="high">High Priority</button>
+                            <button class="filter-btn" data-filter="medium">Medium Priority</button>
+                            <button class="filter-btn" data-filter="low">Low Priority</button>
+                            <button class="filter-btn" data-filter="open">Open</button>
+                            <button class="filter-btn" data-filter="completed">Completed</button>
+                        </div>
+                        
+                        <div class="stats-bar">
+                            <div class="stat-card">
+                                <div class="stat-value" id="total-tasks">0</div>
+                                <div class="stat-label">Total Tasks</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="open-tasks">0</div>
+                                <div class="stat-label">Open</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="high-priority-tasks">0</div>
+                                <div class="stat-label">High Priority</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="overdue-tasks">0</div>
+                                <div class="stat-label">Overdue</div>
+                            </div>
+                        </div>
+                        
+                        <div class="task-table">
+                            <div class="task-table-header">
+                                <div>Task</div>
+                                <div>Priority</div>
+                                <div>Status</div>
+                                <div>Due Date</div>
+                                <div>Assigned To</div>
+                            </div>
+                            <div id="tasks-list">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flowcharts View -->
+                <div class="tab-pane" id="flowcharts-pane">
+                    <div class="flowchart-list" id="flowcharts-list">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Graph data
+        const graphData = {
+  "nodes": [
+    {
+      "id": "person_sarah.chen_at_sweethavenbakery.com",
+      "type": "person",
+      "label": "sarah.chen@sweethavenbakery.com",
+      "data": {
+        "type": "person",
+        "label": "sarah.chen@sweethavenbakery.com",
+        "email": "sarah.chen@sweethavenbakery.com",
+        "name": "Sarah Chen",
+        "role": "sender",
+        "organization": null,
+        "mentions_count": 0,
+        "metadata": {
+          "extracted_from": "email_header"
+        }
+      }
+    },
+    {
+      "id": "person_mark.johnson_at_flourmill.com",
+      "type": "person",
+      "label": "mark.johnson@flourmill.com",
+      "data": {
+        "type": "person",
+        "label": "mark.johnson@flourmill.com",
+        "email": "mark.johnson@flourmill.com",
+        "name": "Mark Johnson",
+        "role": "recipient",
+        "organization": null,
+        "mentions_count": 0,
+        "metadata": {
+          "extracted_from": "email_header"
+        }
+      }
+    },
+    {
+      "id": "person_mark",
+      "type": "person",
+      "label": "Mark",
+      "data": {
+        "type": "person",
+        "label": "Mark",
+        "email": null,
+        "name": "Mark",
+        "role": null,
+        "organization": null,
+        "mentions_count": 2,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "001",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_flour_-_300",
+      "type": "person",
+      "label": "flour\n- 300",
+      "data": {
+        "type": "person",
+        "label": "flour\n- 300",
+        "email": null,
+        "name": "Flour - 300",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "001",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_flour_-_200",
+      "type": "person",
+      "label": "flour\n- 200",
+      "data": {
+        "type": "person",
+        "label": "flour\n- 200",
+        "email": null,
+        "name": "Flour - 200",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "001",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_sarah_chen",
+      "type": "person",
+      "label": "Sarah Chen",
+      "data": {
+        "type": "person",
+        "label": "Sarah Chen",
+        "email": null,
+        "name": "Sarah Chen",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "001",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_head_baker",
+      "type": "person",
+      "label": "Head Baker",
+      "data": {
+        "type": "person",
+        "label": "Head Baker",
+        "email": null,
+        "name": "Head Baker",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "001",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_sweet_haven",
+      "type": "person",
+      "label": "Sweet Haven",
+      "data": {
+        "type": "person",
+        "label": "Sweet Haven",
+        "email": null,
+        "name": "Sweet Haven",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "001",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_sarah",
+      "type": "person",
+      "label": "Sarah",
+      "data": {
+        "type": "person",
+        "label": "Sarah",
+        "email": null,
+        "name": "Sarah",
+        "role": null,
+        "organization": null,
+        "mentions_count": 11,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "002",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_mark_johnson",
+      "type": "person",
+      "label": "Mark Johnson",
+      "data": {
+        "type": "person",
+        "label": "Mark Johnson",
+        "email": null,
+        "name": "Mark Johnson",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "002",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_david.kim_at_sweethavenbakery.com",
+      "type": "person",
+      "label": "david.kim@sweethavenbakery.com",
+      "data": {
+        "type": "person",
+        "label": "david.kim@sweethavenbakery.com",
+        "email": "david.kim@sweethavenbakery.com",
+        "name": "David Kim",
+        "role": "cc_recipient",
+        "organization": null,
+        "mentions_count": 0,
+        "metadata": {
+          "extracted_from": "email_header"
+        }
+      }
+    },
+    {
+      "id": "person_david",
+      "type": "person",
+      "label": "@David",
+      "data": {
+        "type": "person",
+        "label": "@David",
+        "email": null,
+        "name": "David",
+        "role": null,
+        "organization": null,
+        "mentions_count": 6,
+        "metadata": {
+          "extracted_from": "mention",
+          "mention_handle": "David"
+        }
+      }
+    },
+    {
+      "id": "person_emily.rodriguez_at_sweethavenbakery.com",
+      "type": "person",
+      "label": "emily.rodriguez@sweethavenbakery.com",
+      "data": {
+        "type": "person",
+        "label": "emily.rodriguez@sweethavenbakery.com",
+        "email": "emily.rodriguez@sweethavenbakery.com",
+        "name": "Emily Rodriguez",
+        "role": "recipient",
+        "organization": null,
+        "mentions_count": 0,
+        "metadata": {
+          "extracted_from": "email_header"
+        }
+      }
+    },
+    {
+      "id": "person_am_-_david",
+      "type": "person",
+      "label": "AM - David",
+      "data": {
+        "type": "person",
+        "label": "AM - David",
+        "email": null,
+        "name": "Am - David",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "004",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_romano",
+      "type": "person",
+      "label": "Romano",
+      "data": {
+        "type": "person",
+        "label": "Romano",
+        "email": null,
+        "name": "Romano",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "004",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_david_kim_operations",
+      "type": "person",
+      "label": "David Kim\nOperations",
+      "data": {
+        "type": "person",
+        "label": "David Kim\nOperations",
+        "email": null,
+        "name": "David Kim Operations",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "004",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_schedule",
+      "type": "person",
+      "label": "Schedule",
+      "data": {
+        "type": "person",
+        "label": "Schedule",
+        "email": null,
+        "name": "Schedule",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "005",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_lisa.wong_at_sugarsweet.com",
+      "type": "person",
+      "label": "lisa.wong@sugarsweet.com",
+      "data": {
+        "type": "person",
+        "label": "lisa.wong@sugarsweet.com",
+        "email": "lisa.wong@sugarsweet.com",
+        "name": "Lisa Wong",
+        "role": "recipient",
+        "organization": null,
+        "mentions_count": 0,
+        "metadata": {
+          "extracted_from": "email_header"
+        }
+      }
+    },
+    {
+      "id": "person_lisa",
+      "type": "person",
+      "label": "Lisa",
+      "data": {
+        "type": "person",
+        "label": "Lisa",
+        "email": null,
+        "name": "Lisa",
+        "role": null,
+        "organization": null,
+        "mentions_count": 3,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "006",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_lisa_wong",
+      "type": "person",
+      "label": "Lisa Wong",
+      "data": {
+        "type": "person",
+        "label": "Lisa Wong",
+        "email": null,
+        "name": "Lisa Wong",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "007",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_alex_thompson",
+      "type": "person",
+      "label": "Alex Thompson",
+      "data": {
+        "type": "person",
+        "label": "Alex Thompson",
+        "email": null,
+        "name": "Alex Thompson",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "008",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_flour_mill",
+      "type": "person",
+      "label": "Flour Mill",
+      "data": {
+        "type": "person",
+        "label": "Flour Mill",
+        "email": null,
+        "name": "Flour Mill",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "009",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_rachel.green_at_thegrandhotel.com",
+      "type": "person",
+      "label": "rachel.green@thegrandhotel.com",
+      "data": {
+        "type": "person",
+        "label": "rachel.green@thegrandhotel.com",
+        "email": "rachel.green@thegrandhotel.com",
+        "name": "Rachel Green",
+        "role": "recipient",
+        "organization": null,
+        "mentions_count": 0,
+        "metadata": {
+          "extracted_from": "email_header"
+        }
+      }
+    },
+    {
+      "id": "person_stevens",
+      "type": "person",
+      "label": "Stevens",
+      "data": {
+        "type": "person",
+        "label": "Stevens",
+        "email": null,
+        "name": "Stevens",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "010",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_james",
+      "type": "person",
+      "label": "James",
+      "data": {
+        "type": "person",
+        "label": "James",
+        "email": null,
+        "name": "James",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "012",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_rachel_green_events",
+      "type": "person",
+      "label": "Rachel Green\nEvents",
+      "data": {
+        "type": "person",
+        "label": "Rachel Green\nEvents",
+        "email": null,
+        "name": "Rachel Green Events",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "012",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "task_2fba4bab",
+      "type": "task",
+      "label": "place a large order",
+      "data": {
+        "type": "task",
+        "label": "place a large order",
+        "description": "place a large order",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": "2025-10-10T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "001",
+          "extracted_at": "2025-10-17T20:53:52.102678",
+          "deadline_text": "by October 10th"
+        }
+      }
+    },
+    {
+      "id": "task_66dc5de4",
+      "type": "task",
+      "label": "please confirm availability for:",
+      "data": {
+        "type": "task",
+        "label": "please confirm availability for:",
+        "description": "please confirm availability for:",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": "2025-10-10T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "001",
+          "extracted_at": "2025-10-17T20:53:52.102704",
+          "deadline_text": "by October 10th"
+        }
+      }
+    },
+    {
+      "id": "task_4862bfa5",
+      "type": "task",
+      "label": "pricing and if you can accommodate this volume",
+      "data": {
+        "type": "task",
+        "label": "pricing and if you can accommodate this volume",
+        "description": "pricing and if you can accommodate this volume",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": "2025-10-10T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "001",
+          "extracted_at": "2025-10-17T20:53:52.102711",
+          "deadline_text": "by October 10th"
+        }
+      }
+    },
+    {
+      "id": "task_242d4535",
+      "type": "task",
+      "label": "We're gearing up for our holiday season and need t...",
+      "data": {
+        "type": "task",
+        "label": "We're gearing up for our holiday season and need t...",
+        "description": "We're gearing up for our holiday season and need to place a large order.",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "001",
+          "extracted_at": "2025-10-17T20:53:52.119117"
+        }
+      }
+    },
+    {
+      "id": "task_50418eea",
+      "type": "task",
+      "label": "Can you please confirm availability for:\n- 500 lbs...",
+      "data": {
+        "type": "task",
+        "label": "Can you please confirm availability for:\n- 500 lbs...",
+        "description": "Can you please confirm availability for:\n- 500 lbs all-purpose flour\n- 300 lbs bread flour\n- 200 lbs whole wheat flour\n\nWe'll need delivery by October 10th at the latest.",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "001",
+          "extracted_at": "2025-10-17T20:53:52.119135"
+        }
+      }
+    },
+    {
+      "id": "task_806c359b",
+      "type": "task",
+      "label": "and I'll get the paperwork started",
+      "data": {
+        "type": "task",
+        "label": "and I'll get the paperwork started",
+        "description": "and I'll get the paperwork started",
+        "assignee": null,
+        "assigner": "person_mark.johnson_at_flourmill.com",
+        "due_date": "2025-10-08T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "002",
+          "extracted_at": "2025-10-17T20:53:52.120165",
+          "deadline_text": "by October 8th"
+        }
+      }
+    },
+    {
+      "id": "task_ffc3fcf2",
+      "type": "task",
+      "label": "hear from you",
+      "data": {
+        "type": "task",
+        "label": "hear from you",
+        "description": "hear from you",
+        "assignee": "person_good",
+        "assigner": "person_mark.johnson_at_flourmill.com",
+        "due_date": "2025-10-08T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "002",
+          "extracted_at": "2025-10-17T20:53:52.120174",
+          "deadline_text": "by October 8th"
+        }
+      }
+    },
+    {
+      "id": "task_0b1d4992",
+      "type": "task",
+      "label": "definitely handle that order",
+      "data": {
+        "type": "task",
+        "label": "definitely handle that order",
+        "description": "definitely handle that order",
+        "assignee": "person_we",
+        "assigner": "person_mark.johnson_at_flourmill.com",
+        "due_date": "2025-10-08T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "002",
+          "extracted_at": "2025-10-17T20:53:52.120179",
+          "deadline_text": "by October 8th"
+        }
+      }
+    },
+    {
+      "id": "task_9ba8acfe",
+      "type": "task",
+      "label": "process this invoice when it comes through",
+      "data": {
+        "type": "task",
+        "label": "process this invoice when it comes through",
+        "description": "process this invoice when it comes through",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "003",
+          "extracted_at": "2025-10-17T20:53:52.137952"
+        }
+      }
+    },
+    {
+      "id": "task_3d492e1e",
+      "type": "task",
+      "label": "proceed with the order",
+      "data": {
+        "type": "task",
+        "label": "proceed with the order",
+        "description": "proceed with the order",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "003",
+          "extracted_at": "2025-10-17T20:53:52.137975"
+        }
+      }
+    },
+    {
+      "id": "task_ebdb37fd",
+      "type": "task",
+      "label": "our main warehouse at 123 Baker Street",
+      "data": {
+        "type": "task",
+        "label": "our main warehouse at 123 Baker Street",
+        "description": "our main warehouse at 123 Baker Street",
+        "assignee": "person_deliver",
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "003",
+          "extracted_at": "2025-10-17T20:53:52.137981"
+        }
+      }
+    },
+    {
+      "id": "task_d0e55c58",
+      "type": "task",
+      "label": "can you process this invoice when it comes through",
+      "data": {
+        "type": "task",
+        "label": "can you process this invoice when it comes through",
+        "description": "can you process this invoice when it comes through",
+        "assignee": "person_david",
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "003",
+          "extracted_at": "2025-10-17T20:53:52.137987"
+        }
+      }
+    },
+    {
+      "id": "task_150c2786",
+      "type": "task",
+      "label": "@David - can you process this invoice when it come...",
+      "data": {
+        "type": "task",
+        "label": "@David - can you process this invoice when it come...",
+        "description": "@David - can you process this invoice when it comes through?",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "003",
+          "extracted_at": "2025-10-17T20:53:52.146666"
+        }
+      }
+    },
+    {
+      "id": "task_59147365",
+      "type": "task",
+      "label": "before weekend",
+      "data": {
+        "type": "task",
+        "label": "before weekend",
+        "description": "before weekend",
+        "assignee": null,
+        "assigner": "person_david.kim_at_sweethavenbakery.com",
+        "due_date": "2025-10-05T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "004",
+          "extracted_at": "2025-10-17T20:53:52.148400",
+          "deadline_text": "by Oct 5"
+        }
+      }
+    },
+    {
+      "id": "task_c79f3df5",
+      "type": "task",
+      "label": "wedding cake design with bride by Oct 5",
+      "data": {
+        "type": "task",
+        "label": "wedding cake design with bride by Oct 5",
+        "description": "wedding cake design with bride by Oct 5",
+        "assignee": null,
+        "assigner": "person_david.kim_at_sweethavenbakery.com",
+        "due_date": "2025-10-05T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "004",
+          "extracted_at": "2025-10-17T20:53:52.148409",
+          "deadline_text": "by Oct 5"
+        }
+      }
+    },
+    {
+      "id": "task_fe175ea6",
+      "type": "task",
+      "label": "if anyone has conflicts or concerns",
+      "data": {
+        "type": "task",
+        "label": "if anyone has conflicts or concerns",
+        "description": "if anyone has conflicts or concerns",
+        "assignee": null,
+        "assigner": "person_david.kim_at_sweethavenbakery.com",
+        "due_date": "2025-10-05T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "004",
+          "extracted_at": "2025-10-17T20:53:52.148414",
+          "deadline_text": "by Oct 5"
+        }
+      }
+    },
+    {
+      "id": "task_cb4f59e8",
+      "type": "task",
+      "label": "are you available Sunday around 6 PM",
+      "data": {
+        "type": "task",
+        "label": "are you available Sunday around 6 PM",
+        "description": "are you available Sunday around 6 PM",
+        "assignee": "person_sarah",
+        "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "005",
+          "extracted_at": "2025-10-17T20:53:52.182735"
+        }
+      }
+    },
+    {
+      "id": "task_6693b0f0",
+      "type": "task",
+      "label": "stock up for the holiday season",
+      "data": {
+        "type": "task",
+        "label": "stock up for the holiday season",
+        "description": "stock up for the holiday season",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "006",
+          "extracted_at": "2025-10-17T20:53:52.197618"
+        }
+      }
+    },
+    {
+      "id": "task_6529798d",
+      "type": "task",
+      "label": "quote us on:",
+      "data": {
+        "type": "task",
+        "label": "quote us on:",
+        "description": "quote us on:",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "006",
+          "extracted_at": "2025-10-17T20:53:52.197633"
+        }
+      }
+    },
+    {
+      "id": "task_e6cc75e0",
+      "type": "task",
+      "label": "Hi Lisa,\n\nWe need to stock up for the holiday seas...",
+      "data": {
+        "type": "task",
+        "label": "Hi Lisa,\n\nWe need to stock up for the holiday seas...",
+        "description": "Hi Lisa,\n\nWe need to stock up for the holiday season.",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "006",
+          "extracted_at": "2025-10-17T20:53:52.212426"
+        }
+      }
+    },
+    {
+      "id": "task_988b61d1",
+      "type": "task",
+      "label": "Can you quote us on:\n\n- 100 lbs granulated sugar\n-...",
+      "data": {
+        "type": "task",
+        "label": "Can you quote us on:\n\n- 100 lbs granulated sugar\n-...",
+        "description": "Can you quote us on:\n\n- 100 lbs granulated sugar\n- 50 lbs brown sugar\n- 30 lbs powdered sugar\n- 20 lbs dark chocolate chips\n- 15 lbs milk chocolate chips\n- 10 lbs cocoa powder\n\nWhat's your lead time on this?",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "006",
+          "extracted_at": "2025-10-17T20:53:52.212451"
+        }
+      }
+    },
+    {
+      "id": "task_04890f9d",
+      "type": "task",
+      "label": "inventory tomorrow and confirm",
+      "data": {
+        "type": "task",
+        "label": "inventory tomorrow and confirm",
+        "description": "inventory tomorrow and confirm",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "008",
+          "extracted_at": "2025-10-17T20:53:52.235298"
+        }
+      }
+    },
+    {
+      "id": "task_cf7d9e4c",
+      "type": "task",
+      "label": "add \"check decorating supplies inventory\" to my to...",
+      "data": {
+        "type": "task",
+        "label": "add \"check decorating supplies inventory\" to my to...",
+        "description": "add \"check decorating supplies inventory\" to my todo list",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "008",
+          "extracted_at": "2025-10-17T20:53:52.235322"
+        }
+      }
+    },
+    {
+      "id": "task_491a2aca",
+      "type": "task",
+      "label": "interview two candidates:",
+      "data": {
+        "type": "task",
+        "label": "interview two candidates:",
+        "description": "interview two candidates:",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "008",
+          "extracted_at": "2025-10-17T20:53:52.235328"
+        }
+      }
+    },
+    {
+      "id": "task_895c06a0",
+      "type": "task",
+      "label": "you add \"check decorating supplies inventory\" to m...",
+      "data": {
+        "type": "task",
+        "label": "you add \"check decorating supplies inventory\" to m...",
+        "description": "you add \"check decorating supplies inventory\" to my todo list",
+        "assignee": "person_david",
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "008",
+          "extracted_at": "2025-10-17T20:53:52.235333"
+        }
+      }
+    },
+    {
+      "id": "task_afc67dd6",
+      "type": "task",
+      "label": "@David can you add \"check decorating supplies inve...",
+      "data": {
+        "type": "task",
+        "label": "@David can you add \"check decorating supplies inve...",
+        "description": "@David can you add \"check decorating supplies inventory\" to my todo list?",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "008",
+          "extracted_at": "2025-10-17T20:53:52.253234"
+        }
+      }
+    },
+    {
+      "id": "task_8b2a2155",
+      "type": "task",
+      "label": "I think we should interview two candidates:\n- Jenn...",
+      "data": {
+        "type": "task",
+        "label": "I think we should interview two candidates:\n- Jenn...",
+        "description": "I think we should interview two candidates:\n- Jennifer Martinez (5 years experience)\n- Alex Thompson (culinary school graduate, 2 years experience)",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "008",
+          "extracted_at": "2025-10-17T20:53:52.253255"
+        }
+      }
+    },
+    {
+      "id": "task_59bfbfb6",
+      "type": "task",
+      "label": "your task list",
+      "data": {
+        "type": "task",
+        "label": "your task list",
+        "description": "your task list",
+        "assignee": "person_added",
+        "assigner": "person_david.kim_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "009",
+          "extracted_at": "2025-10-17T20:53:52.253466"
+        }
+      }
+    },
+    {
+      "id": "task_992f990a",
+      "type": "task",
+      "label": "have her call me at 555-0123",
+      "data": {
+        "type": "task",
+        "label": "have her call me at 555-0123",
+        "description": "have her call me at 555-0123",
+        "assignee": null,
+        "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "010",
+          "extracted_at": "2025-10-17T20:53:52.271143"
+        }
+      }
+    },
+    {
+      "id": "task_873d626d",
+      "type": "task",
+      "label": "this is the special order on our Oct 9 schedule",
+      "data": {
+        "type": "task",
+        "label": "this is the special order on our Oct 9 schedule",
+        "description": "this is the special order on our Oct 9 schedule",
+        "assignee": "person_david",
+        "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "010",
+          "extracted_at": "2025-10-17T20:53:52.271153"
+        }
+      }
+    },
+    {
+      "id": "task_b56b84cf",
+      "type": "task",
+      "label": "Can you have her call me at 555-0123?",
+      "data": {
+        "type": "task",
+        "label": "Can you have her call me at 555-0123?",
+        "description": "Can you have her call me at 555-0123?",
+        "assignee": null,
+        "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "010",
+          "extracted_at": "2025-10-17T20:53:52.295513"
+        }
+      }
+    },
+    {
+      "id": "task_916e0be7",
+      "type": "task",
+      "label": "do October 11th instead",
+      "data": {
+        "type": "task",
+        "label": "do October 11th instead",
+        "description": "do October 11th instead",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "011",
+          "extracted_at": "2025-10-17T20:53:52.295629"
+        }
+      }
+    },
+    {
+      "id": "task_2222ba08",
+      "type": "task",
+      "label": "coordinate pickup",
+      "data": {
+        "type": "task",
+        "label": "coordinate pickup",
+        "description": "coordinate pickup",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "011",
+          "extracted_at": "2025-10-17T20:53:52.295637"
+        }
+      }
+    },
+    {
+      "id": "task_ef4bb152",
+      "type": "task",
+      "label": "if Lisa confirms Oct 11, can you coordinate pickup",
+      "data": {
+        "type": "task",
+        "label": "if Lisa confirms Oct 11, can you coordinate pickup",
+        "description": "if Lisa confirms Oct 11, can you coordinate pickup",
+        "assignee": "person_david",
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "011",
+          "extracted_at": "2025-10-17T20:53:52.295642"
+        }
+      }
+    },
+    {
+      "id": "task_ac040f4e",
+      "type": "task",
+      "label": "Can you do October 11th instead?",
+      "data": {
+        "type": "task",
+        "label": "Can you do October 11th instead?",
+        "description": "Can you do October 11th instead?",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "011",
+          "extracted_at": "2025-10-17T20:53:52.304746"
+        }
+      }
+    },
+    {
+      "id": "task_8b0b12e1",
+      "type": "task",
+      "label": "@David - if Lisa confirms Oct 11, can you coordina...",
+      "data": {
+        "type": "task",
+        "label": "@David - if Lisa confirms Oct 11, can you coordina...",
+        "description": "@David - if Lisa confirms Oct 11, can you coordinate pickup?",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "011",
+          "extracted_at": "2025-10-17T20:53:52.304756"
+        }
+      }
+    },
+    {
+      "id": "task_805e90e9",
+      "type": "task",
+      "label": "meet you there",
+      "data": {
+        "type": "task",
+        "label": "meet you there",
+        "description": "meet you there",
+        "assignee": "person_james",
+        "assigner": "person_rachel.green_at_thegrandhotel.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "012",
+          "extracted_at": "2025-10-17T20:53:52.304929"
+        }
+      }
+    },
+    {
+      "id": "task_3a2ac486",
+      "type": "task",
+      "label": "see this come together",
+      "data": {
+        "type": "task",
+        "label": "see this come together",
+        "description": "see this come together",
+        "assignee": "person_excited",
+        "assigner": "person_rachel.green_at_thegrandhotel.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "012",
+          "extracted_at": "2025-10-17T20:53:52.304937"
+        }
+      }
+    },
+    {
+      "id": "task_07a7e0d5",
+      "type": "task",
+      "label": "Our event coordinator James will meet you there.",
+      "data": {
+        "type": "task",
+        "label": "Our event coordinator James will meet you there.",
+        "description": "Our event coordinator James will meet you there.",
+        "assignee": null,
+        "assigner": "person_rachel.green_at_thegrandhotel.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "012",
+          "extracted_at": "2025-10-17T20:53:52.322546"
+        }
+      }
+    },
+    {
+      "id": "task_28a50a0d",
+      "type": "task",
+      "label": "Fresh flowers will be white roses and eucalyptus -...",
+      "data": {
+        "type": "task",
+        "label": "Fresh flowers will be white roses and eucalyptus -...",
+        "description": "Fresh flowers will be white roses and eucalyptus - I'll have them ready for you to arrange when you arrive.",
+        "assignee": null,
+        "assigner": "person_rachel.green_at_thegrandhotel.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "012",
+          "extracted_at": "2025-10-17T20:53:52.322569"
+        }
+      }
+    },
+    {
+      "id": "task_d19aa101",
+      "type": "task",
+      "label": "be ready when you arrive",
+      "data": {
+        "type": "task",
+        "label": "be ready when you arrive",
+        "description": "be ready when you arrive",
+        "assignee": "person_invoice",
+        "assigner": "person_lisa.wong_at_sugarsweet.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "013",
+          "extracted_at": "2025-10-17T20:53:52.322701"
+        }
+      }
+    },
+    {
+      "id": "approval_e88a49bc",
+      "type": "approval_request",
+      "label": "Approval: Financial",
+      "data": {
+        "type": "approval_request",
+        "label": "Approval: Financial",
+        "request_type": "financial",
+        "requester": "person_sarah.chen_at_sweethavenbakery.com",
+        "approver": "person_mark.johnson_at_flourmill.com",
+        "approval_code": "SHB-2025-087",
+        "status": "requested",
+        "amount": null,
+        "description": "Re: Urgent: Flour Order for Holiday Rush Perfect! October 8th works great. @David - can you process this invoice when it comes through? Approval code: SHB-2025-087 Mark - please proceed with the order. Deliver to our main warehouse at 123 Baker Street.",
+        "requested_date": "2025-10-01T15:45:00",
+        "approved_date": null,
+        "metadata": {
+          "message_id": "003",
+          "extracted_from": "email",
+          "subject": "Re: Urgent: Flour Order for Holiday Rush"
+        }
+      }
+    },
+    {
+      "id": "approval_d2490f04",
+      "type": "approval_request",
+      "label": "Approval: General",
+      "data": {
+        "type": "approval_request",
+        "label": "Approval: General",
+        "request_type": "general",
+        "requester": "person_rachel.green_at_thegrandhotel.com",
+        "approver": "person_emily.rodriguez_at_sweethavenbakery.com",
+        "approval_code": null,
+        "status": "approved",
+        "amount": null,
+        "description": "Re: Wedding Cake - Stevens/Martinez Wedding Hi Emily, All confirmed! The bride approved the gold leaf design this morning - she's thrilled with your sketches. Delivery at 2 PM on Oct 12 works perfectly. We'll have the cake table set up in the east corner of the ballroom. Our event coordinator James ",
+        "requested_date": "2025-10-04T15:20:00",
+        "approved_date": null,
+        "metadata": {
+          "message_id": "012",
+          "extracted_from": "email",
+          "subject": "Re: Wedding Cake - Stevens/Martinez Wedding"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_2fba4bab",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_66dc5de4",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_4862bfa5",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_242d4535",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_50418eea",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_9ba8acfe",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_3d492e1e",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_ebdb37fd",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_d0e55c58",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_150c2786",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_6693b0f0",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_6529798d",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_e6cc75e0",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_988b61d1",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_04890f9d",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_cf7d9e4c",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_491a2aca",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_895c06a0",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_afc67dd6",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_8b2a2155",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_916e0be7",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_2222ba08",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_ef4bb152",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_ac040f4e",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_8b0b12e1",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_mark.johnson_at_flourmill.com",
+      "target": "task_806c359b",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_mark.johnson_at_flourmill.com",
+      "target": "task_ffc3fcf2",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_mark.johnson_at_flourmill.com",
+      "target": "task_0b1d4992",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_david.kim_at_sweethavenbakery.com",
+      "target": "task_59147365",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_david.kim_at_sweethavenbakery.com",
+      "target": "task_c79f3df5",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_david.kim_at_sweethavenbakery.com",
+      "target": "task_fe175ea6",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_david.kim_at_sweethavenbakery.com",
+      "target": "task_59bfbfb6",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_emily.rodriguez_at_sweethavenbakery.com",
+      "target": "task_cb4f59e8",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_emily.rodriguez_at_sweethavenbakery.com",
+      "target": "task_992f990a",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_emily.rodriguez_at_sweethavenbakery.com",
+      "target": "task_873d626d",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_emily.rodriguez_at_sweethavenbakery.com",
+      "target": "task_b56b84cf",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_lisa.wong_at_sugarsweet.com",
+      "target": "task_d19aa101",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_rachel.green_at_thegrandhotel.com",
+      "target": "task_805e90e9",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_rachel.green_at_thegrandhotel.com",
+      "target": "task_3a2ac486",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_rachel.green_at_thegrandhotel.com",
+      "target": "task_07a7e0d5",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "person_rachel.green_at_thegrandhotel.com",
+      "target": "task_28a50a0d",
+      "type": "assigns_task",
+      "weight": 1.0
+    },
+    {
+      "source": "task_d0e55c58",
+      "target": "person_david",
+      "type": "assigned_to",
+      "weight": 1.0
+    },
+    {
+      "source": "task_cb4f59e8",
+      "target": "person_sarah",
+      "type": "assigned_to",
+      "weight": 1.0
+    },
+    {
+      "source": "task_895c06a0",
+      "target": "person_david",
+      "type": "assigned_to",
+      "weight": 1.0
+    },
+    {
+      "source": "task_873d626d",
+      "target": "person_david",
+      "type": "assigned_to",
+      "weight": 1.0
+    },
+    {
+      "source": "task_ef4bb152",
+      "target": "person_david",
+      "type": "assigned_to",
+      "weight": 1.0
+    },
+    {
+      "source": "task_805e90e9",
+      "target": "person_james",
+      "type": "assigned_to",
+      "weight": 1.0
+    }
+  ],
+  "people": [
+    {
+      "id": "person_sarah.chen_at_sweethavenbakery.com",
+      "name": "Sarah Chen",
+      "email": "sarah.chen@sweethavenbakery.com",
+      "role": "sender",
+      "organization": null
+    },
+    {
+      "id": "person_mark.johnson_at_flourmill.com",
+      "name": "Mark Johnson",
+      "email": "mark.johnson@flourmill.com",
+      "role": "recipient",
+      "organization": null
+    },
+    {
+      "id": "person_mark",
+      "name": "Mark",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_flour_-_300",
+      "name": "Flour - 300",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_flour_-_200",
+      "name": "Flour - 200",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_sarah_chen",
+      "name": "Sarah Chen",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_head_baker",
+      "name": "Head Baker",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_sweet_haven",
+      "name": "Sweet Haven",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_sarah",
+      "name": "Sarah",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_mark_johnson",
+      "name": "Mark Johnson",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_david.kim_at_sweethavenbakery.com",
+      "name": "David Kim",
+      "email": "david.kim@sweethavenbakery.com",
+      "role": "cc_recipient",
+      "organization": null
+    },
+    {
+      "id": "person_david",
+      "name": "David",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_emily.rodriguez_at_sweethavenbakery.com",
+      "name": "Emily Rodriguez",
+      "email": "emily.rodriguez@sweethavenbakery.com",
+      "role": "recipient",
+      "organization": null
+    },
+    {
+      "id": "person_am_-_david",
+      "name": "Am - David",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_romano",
+      "name": "Romano",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_david_kim_operations",
+      "name": "David Kim Operations",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_schedule",
+      "name": "Schedule",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_lisa.wong_at_sugarsweet.com",
+      "name": "Lisa Wong",
+      "email": "lisa.wong@sugarsweet.com",
+      "role": "recipient",
+      "organization": null
+    },
+    {
+      "id": "person_lisa",
+      "name": "Lisa",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_lisa_wong",
+      "name": "Lisa Wong",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_alex_thompson",
+      "name": "Alex Thompson",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_flour_mill",
+      "name": "Flour Mill",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_rachel.green_at_thegrandhotel.com",
+      "name": "Rachel Green",
+      "email": "rachel.green@thegrandhotel.com",
+      "role": "recipient",
+      "organization": null
+    },
+    {
+      "id": "person_stevens",
+      "name": "Stevens",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_james",
+      "name": "James",
+      "email": null,
+      "role": null,
+      "organization": null
+    },
+    {
+      "id": "person_rachel_green_events",
+      "name": "Rachel Green Events",
+      "email": null,
+      "role": null,
+      "organization": null
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task_2fba4bab",
+      "label": "place a large order",
+      "description": "place a large order",
+      "status": "open",
+      "priority": "medium",
+      "due_date": "2025-10-10T00:00:00",
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_66dc5de4",
+      "label": "please confirm availability for:",
+      "description": "please confirm availability for:",
+      "status": "open",
+      "priority": "medium",
+      "due_date": "2025-10-10T00:00:00",
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_4862bfa5",
+      "label": "pricing and if you can accommodate this volume",
+      "description": "pricing and if you can accommodate this volume",
+      "status": "open",
+      "priority": "medium",
+      "due_date": "2025-10-10T00:00:00",
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_242d4535",
+      "label": "We're gearing up for our holiday season and need t...",
+      "description": "We're gearing up for our holiday season and need to place a large order.",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_50418eea",
+      "label": "Can you please confirm availability for:\n- 500 lbs...",
+      "description": "Can you please confirm availability for:\n- 500 lbs all-purpose flour\n- 300 lbs bread flour\n- 200 lbs whole wheat flour\n\nWe'll need delivery by October 10th at the latest.",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_806c359b",
+      "label": "and I'll get the paperwork started",
+      "description": "and I'll get the paperwork started",
+      "status": "open",
+      "priority": "medium",
+      "due_date": "2025-10-08T00:00:00",
+      "assigner": "person_mark.johnson_at_flourmill.com",
+      "assignee": null
+    },
+    {
+      "id": "task_ffc3fcf2",
+      "label": "hear from you",
+      "description": "hear from you",
+      "status": "open",
+      "priority": "medium",
+      "due_date": "2025-10-08T00:00:00",
+      "assigner": "person_mark.johnson_at_flourmill.com",
+      "assignee": "person_good"
+    },
+    {
+      "id": "task_0b1d4992",
+      "label": "definitely handle that order",
+      "description": "definitely handle that order",
+      "status": "open",
+      "priority": "medium",
+      "due_date": "2025-10-08T00:00:00",
+      "assigner": "person_mark.johnson_at_flourmill.com",
+      "assignee": "person_we"
+    },
+    {
+      "id": "task_9ba8acfe",
+      "label": "process this invoice when it comes through",
+      "description": "process this invoice when it comes through",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_3d492e1e",
+      "label": "proceed with the order",
+      "description": "proceed with the order",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_ebdb37fd",
+      "label": "our main warehouse at 123 Baker Street",
+      "description": "our main warehouse at 123 Baker Street",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": "person_deliver"
+    },
+    {
+      "id": "task_d0e55c58",
+      "label": "can you process this invoice when it comes through",
+      "description": "can you process this invoice when it comes through",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": "person_david"
+    },
+    {
+      "id": "task_150c2786",
+      "label": "@David - can you process this invoice when it come...",
+      "description": "@David - can you process this invoice when it comes through?",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_59147365",
+      "label": "before weekend",
+      "description": "before weekend",
+      "status": "open",
+      "priority": "medium",
+      "due_date": "2025-10-05T00:00:00",
+      "assigner": "person_david.kim_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_c79f3df5",
+      "label": "wedding cake design with bride by Oct 5",
+      "description": "wedding cake design with bride by Oct 5",
+      "status": "open",
+      "priority": "medium",
+      "due_date": "2025-10-05T00:00:00",
+      "assigner": "person_david.kim_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_fe175ea6",
+      "label": "if anyone has conflicts or concerns",
+      "description": "if anyone has conflicts or concerns",
+      "status": "open",
+      "priority": "medium",
+      "due_date": "2025-10-05T00:00:00",
+      "assigner": "person_david.kim_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_cb4f59e8",
+      "label": "are you available Sunday around 6 PM",
+      "description": "are you available Sunday around 6 PM",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+      "assignee": "person_sarah"
+    },
+    {
+      "id": "task_6693b0f0",
+      "label": "stock up for the holiday season",
+      "description": "stock up for the holiday season",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_6529798d",
+      "label": "quote us on:",
+      "description": "quote us on:",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_e6cc75e0",
+      "label": "Hi Lisa,\n\nWe need to stock up for the holiday seas...",
+      "description": "Hi Lisa,\n\nWe need to stock up for the holiday season.",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_988b61d1",
+      "label": "Can you quote us on:\n\n- 100 lbs granulated sugar\n-...",
+      "description": "Can you quote us on:\n\n- 100 lbs granulated sugar\n- 50 lbs brown sugar\n- 30 lbs powdered sugar\n- 20 lbs dark chocolate chips\n- 15 lbs milk chocolate chips\n- 10 lbs cocoa powder\n\nWhat's your lead time on this?",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_04890f9d",
+      "label": "inventory tomorrow and confirm",
+      "description": "inventory tomorrow and confirm",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_cf7d9e4c",
+      "label": "add \"check decorating supplies inventory\" to my to...",
+      "description": "add \"check decorating supplies inventory\" to my todo list",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_491a2aca",
+      "label": "interview two candidates:",
+      "description": "interview two candidates:",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_895c06a0",
+      "label": "you add \"check decorating supplies inventory\" to m...",
+      "description": "you add \"check decorating supplies inventory\" to my todo list",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": "person_david"
+    },
+    {
+      "id": "task_afc67dd6",
+      "label": "@David can you add \"check decorating supplies inve...",
+      "description": "@David can you add \"check decorating supplies inventory\" to my todo list?",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_8b2a2155",
+      "label": "I think we should interview two candidates:\n- Jenn...",
+      "description": "I think we should interview two candidates:\n- Jennifer Martinez (5 years experience)\n- Alex Thompson (culinary school graduate, 2 years experience)",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_59bfbfb6",
+      "label": "your task list",
+      "description": "your task list",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_david.kim_at_sweethavenbakery.com",
+      "assignee": "person_added"
+    },
+    {
+      "id": "task_992f990a",
+      "label": "have her call me at 555-0123",
+      "description": "have her call me at 555-0123",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_873d626d",
+      "label": "this is the special order on our Oct 9 schedule",
+      "description": "this is the special order on our Oct 9 schedule",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+      "assignee": "person_david"
+    },
+    {
+      "id": "task_b56b84cf",
+      "label": "Can you have her call me at 555-0123?",
+      "description": "Can you have her call me at 555-0123?",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_916e0be7",
+      "label": "do October 11th instead",
+      "description": "do October 11th instead",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_2222ba08",
+      "label": "coordinate pickup",
+      "description": "coordinate pickup",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_ef4bb152",
+      "label": "if Lisa confirms Oct 11, can you coordinate pickup",
+      "description": "if Lisa confirms Oct 11, can you coordinate pickup",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": "person_david"
+    },
+    {
+      "id": "task_ac040f4e",
+      "label": "Can you do October 11th instead?",
+      "description": "Can you do October 11th instead?",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_8b0b12e1",
+      "label": "@David - if Lisa confirms Oct 11, can you coordina...",
+      "description": "@David - if Lisa confirms Oct 11, can you coordinate pickup?",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+      "assignee": null
+    },
+    {
+      "id": "task_805e90e9",
+      "label": "meet you there",
+      "description": "meet you there",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_rachel.green_at_thegrandhotel.com",
+      "assignee": "person_james"
+    },
+    {
+      "id": "task_3a2ac486",
+      "label": "see this come together",
+      "description": "see this come together",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_rachel.green_at_thegrandhotel.com",
+      "assignee": "person_excited"
+    },
+    {
+      "id": "task_07a7e0d5",
+      "label": "Our event coordinator James will meet you there.",
+      "description": "Our event coordinator James will meet you there.",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_rachel.green_at_thegrandhotel.com",
+      "assignee": null
+    },
+    {
+      "id": "task_28a50a0d",
+      "label": "Fresh flowers will be white roses and eucalyptus -...",
+      "description": "Fresh flowers will be white roses and eucalyptus - I'll have them ready for you to arrange when you arrive.",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_rachel.green_at_thegrandhotel.com",
+      "assignee": null
+    },
+    {
+      "id": "task_d19aa101",
+      "label": "be ready when you arrive",
+      "description": "be ready when you arrive",
+      "status": "open",
+      "priority": "medium",
+      "due_date": null,
+      "assigner": "person_lisa.wong_at_sugarsweet.com",
+      "assignee": "person_invoice"
+    }
+  ],
+  "person_tasks": {
+    "person_sarah.chen_at_sweethavenbakery.com": [
+      {
+        "id": "task_2fba4bab",
+        "label": "place a large order",
+        "description": "place a large order",
+        "status": "open",
+        "priority": "medium",
+        "due_date": "2025-10-10T00:00:00",
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_66dc5de4",
+        "label": "please confirm availability for:",
+        "description": "please confirm availability for:",
+        "status": "open",
+        "priority": "medium",
+        "due_date": "2025-10-10T00:00:00",
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_4862bfa5",
+        "label": "pricing and if you can accommodate this volume",
+        "description": "pricing and if you can accommodate this volume",
+        "status": "open",
+        "priority": "medium",
+        "due_date": "2025-10-10T00:00:00",
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_242d4535",
+        "label": "We're gearing up for our holiday season and need t...",
+        "description": "We're gearing up for our holiday season and need to place a large order.",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_50418eea",
+        "label": "Can you please confirm availability for:\n- 500 lbs...",
+        "description": "Can you please confirm availability for:\n- 500 lbs all-purpose flour\n- 300 lbs bread flour\n- 200 lbs whole wheat flour\n\nWe'll need delivery by October 10th at the latest.",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_9ba8acfe",
+        "label": "process this invoice when it comes through",
+        "description": "process this invoice when it comes through",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_3d492e1e",
+        "label": "proceed with the order",
+        "description": "proceed with the order",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_ebdb37fd",
+        "label": "our main warehouse at 123 Baker Street",
+        "description": "our main warehouse at 123 Baker Street",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": "person_deliver"
+      },
+      {
+        "id": "task_d0e55c58",
+        "label": "can you process this invoice when it comes through",
+        "description": "can you process this invoice when it comes through",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": "person_david"
+      },
+      {
+        "id": "task_150c2786",
+        "label": "@David - can you process this invoice when it come...",
+        "description": "@David - can you process this invoice when it comes through?",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_6693b0f0",
+        "label": "stock up for the holiday season",
+        "description": "stock up for the holiday season",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_6529798d",
+        "label": "quote us on:",
+        "description": "quote us on:",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_e6cc75e0",
+        "label": "Hi Lisa,\n\nWe need to stock up for the holiday seas...",
+        "description": "Hi Lisa,\n\nWe need to stock up for the holiday season.",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_988b61d1",
+        "label": "Can you quote us on:\n\n- 100 lbs granulated sugar\n-...",
+        "description": "Can you quote us on:\n\n- 100 lbs granulated sugar\n- 50 lbs brown sugar\n- 30 lbs powdered sugar\n- 20 lbs dark chocolate chips\n- 15 lbs milk chocolate chips\n- 10 lbs cocoa powder\n\nWhat's your lead time on this?",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_04890f9d",
+        "label": "inventory tomorrow and confirm",
+        "description": "inventory tomorrow and confirm",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_cf7d9e4c",
+        "label": "add \"check decorating supplies inventory\" to my to...",
+        "description": "add \"check decorating supplies inventory\" to my todo list",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_491a2aca",
+        "label": "interview two candidates:",
+        "description": "interview two candidates:",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_895c06a0",
+        "label": "you add \"check decorating supplies inventory\" to m...",
+        "description": "you add \"check decorating supplies inventory\" to my todo list",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": "person_david"
+      },
+      {
+        "id": "task_afc67dd6",
+        "label": "@David can you add \"check decorating supplies inve...",
+        "description": "@David can you add \"check decorating supplies inventory\" to my todo list?",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_8b2a2155",
+        "label": "I think we should interview two candidates:\n- Jenn...",
+        "description": "I think we should interview two candidates:\n- Jennifer Martinez (5 years experience)\n- Alex Thompson (culinary school graduate, 2 years experience)",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_916e0be7",
+        "label": "do October 11th instead",
+        "description": "do October 11th instead",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_2222ba08",
+        "label": "coordinate pickup",
+        "description": "coordinate pickup",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_ef4bb152",
+        "label": "if Lisa confirms Oct 11, can you coordinate pickup",
+        "description": "if Lisa confirms Oct 11, can you coordinate pickup",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": "person_david"
+      },
+      {
+        "id": "task_ac040f4e",
+        "label": "Can you do October 11th instead?",
+        "description": "Can you do October 11th instead?",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_8b0b12e1",
+        "label": "@David - if Lisa confirms Oct 11, can you coordina...",
+        "description": "@David - if Lisa confirms Oct 11, can you coordinate pickup?",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": null
+      }
+    ],
+    "person_mark.johnson_at_flourmill.com": [
+      {
+        "id": "task_806c359b",
+        "label": "and I'll get the paperwork started",
+        "description": "and I'll get the paperwork started",
+        "status": "open",
+        "priority": "medium",
+        "due_date": "2025-10-08T00:00:00",
+        "assigner": "person_mark.johnson_at_flourmill.com",
+        "assignee": null
+      },
+      {
+        "id": "task_ffc3fcf2",
+        "label": "hear from you",
+        "description": "hear from you",
+        "status": "open",
+        "priority": "medium",
+        "due_date": "2025-10-08T00:00:00",
+        "assigner": "person_mark.johnson_at_flourmill.com",
+        "assignee": "person_good"
+      },
+      {
+        "id": "task_0b1d4992",
+        "label": "definitely handle that order",
+        "description": "definitely handle that order",
+        "status": "open",
+        "priority": "medium",
+        "due_date": "2025-10-08T00:00:00",
+        "assigner": "person_mark.johnson_at_flourmill.com",
+        "assignee": "person_we"
+      }
+    ],
+    "person_mark": [],
+    "person_flour_-_300": [],
+    "person_flour_-_200": [],
+    "person_sarah_chen": [],
+    "person_head_baker": [],
+    "person_sweet_haven": [],
+    "person_sarah": [
+      {
+        "id": "task_cb4f59e8",
+        "label": "are you available Sunday around 6 PM",
+        "description": "are you available Sunday around 6 PM",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+        "assignee": "person_sarah"
+      }
+    ],
+    "person_mark_johnson": [],
+    "person_david.kim_at_sweethavenbakery.com": [
+      {
+        "id": "task_59147365",
+        "label": "before weekend",
+        "description": "before weekend",
+        "status": "open",
+        "priority": "medium",
+        "due_date": "2025-10-05T00:00:00",
+        "assigner": "person_david.kim_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_c79f3df5",
+        "label": "wedding cake design with bride by Oct 5",
+        "description": "wedding cake design with bride by Oct 5",
+        "status": "open",
+        "priority": "medium",
+        "due_date": "2025-10-05T00:00:00",
+        "assigner": "person_david.kim_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_fe175ea6",
+        "label": "if anyone has conflicts or concerns",
+        "description": "if anyone has conflicts or concerns",
+        "status": "open",
+        "priority": "medium",
+        "due_date": "2025-10-05T00:00:00",
+        "assigner": "person_david.kim_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_59bfbfb6",
+        "label": "your task list",
+        "description": "your task list",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_david.kim_at_sweethavenbakery.com",
+        "assignee": "person_added"
+      }
+    ],
+    "person_david": [
+      {
+        "id": "task_d0e55c58",
+        "label": "can you process this invoice when it comes through",
+        "description": "can you process this invoice when it comes through",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": "person_david"
+      },
+      {
+        "id": "task_895c06a0",
+        "label": "you add \"check decorating supplies inventory\" to m...",
+        "description": "you add \"check decorating supplies inventory\" to my todo list",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": "person_david"
+      },
+      {
+        "id": "task_873d626d",
+        "label": "this is the special order on our Oct 9 schedule",
+        "description": "this is the special order on our Oct 9 schedule",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+        "assignee": "person_david"
+      },
+      {
+        "id": "task_ef4bb152",
+        "label": "if Lisa confirms Oct 11, can you coordinate pickup",
+        "description": "if Lisa confirms Oct 11, can you coordinate pickup",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "assignee": "person_david"
+      }
+    ],
+    "person_emily.rodriguez_at_sweethavenbakery.com": [
+      {
+        "id": "task_cb4f59e8",
+        "label": "are you available Sunday around 6 PM",
+        "description": "are you available Sunday around 6 PM",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+        "assignee": "person_sarah"
+      },
+      {
+        "id": "task_992f990a",
+        "label": "have her call me at 555-0123",
+        "description": "have her call me at 555-0123",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+        "assignee": null
+      },
+      {
+        "id": "task_873d626d",
+        "label": "this is the special order on our Oct 9 schedule",
+        "description": "this is the special order on our Oct 9 schedule",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+        "assignee": "person_david"
+      },
+      {
+        "id": "task_b56b84cf",
+        "label": "Can you have her call me at 555-0123?",
+        "description": "Can you have her call me at 555-0123?",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+        "assignee": null
+      }
+    ],
+    "person_am_-_david": [],
+    "person_romano": [],
+    "person_david_kim_operations": [],
+    "person_schedule": [],
+    "person_lisa.wong_at_sugarsweet.com": [
+      {
+        "id": "task_d19aa101",
+        "label": "be ready when you arrive",
+        "description": "be ready when you arrive",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_lisa.wong_at_sugarsweet.com",
+        "assignee": "person_invoice"
+      }
+    ],
+    "person_lisa": [],
+    "person_lisa_wong": [],
+    "person_alex_thompson": [],
+    "person_flour_mill": [],
+    "person_rachel.green_at_thegrandhotel.com": [
+      {
+        "id": "task_805e90e9",
+        "label": "meet you there",
+        "description": "meet you there",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_rachel.green_at_thegrandhotel.com",
+        "assignee": "person_james"
+      },
+      {
+        "id": "task_3a2ac486",
+        "label": "see this come together",
+        "description": "see this come together",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_rachel.green_at_thegrandhotel.com",
+        "assignee": "person_excited"
+      },
+      {
+        "id": "task_07a7e0d5",
+        "label": "Our event coordinator James will meet you there.",
+        "description": "Our event coordinator James will meet you there.",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_rachel.green_at_thegrandhotel.com",
+        "assignee": null
+      },
+      {
+        "id": "task_28a50a0d",
+        "label": "Fresh flowers will be white roses and eucalyptus -...",
+        "description": "Fresh flowers will be white roses and eucalyptus - I'll have them ready for you to arrange when you arrive.",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_rachel.green_at_thegrandhotel.com",
+        "assignee": null
+      }
+    ],
+    "person_stevens": [],
+    "person_james": [
+      {
+        "id": "task_805e90e9",
+        "label": "meet you there",
+        "description": "meet you there",
+        "status": "open",
+        "priority": "medium",
+        "due_date": null,
+        "assigner": "person_rachel.green_at_thegrandhotel.com",
+        "assignee": "person_james"
+      }
+    ],
+    "person_rachel_green_events": []
+  }
+};
+        const flowcharts = [
+  "person_david_kim_at_sweethavenbakery_com_flowchart.html",
+  "person_emily_rodriguez_at_sweethavenbakery_com_flowchart.html",
+  "person_sarah_chen_at_sweethavenbakery_com_flowchart.html",
+  "person_lisa_wong_at_sugarsweet_com_flowchart.html",
+  "person_mark_johnson_at_flourmill_com_flowchart.html",
+  "person_rachel_green_at_thegrandhotel_com_flowchart.html"
+];
+        
+        // State
+        let currentFilter = 'all';
+        let currentSort = 'priority';
+        let selectedPerson = null;
+        
+        // Initialize the application
+        function init() {
+            renderPeopleAccordion();
+            renderGraph();
+            renderTasksView();
+            renderFlowchartsView();
+            setupTabs();
+            setupSearch();
+            setupFilters();
+        }
+        
+        // Render people accordion
+        function renderPeopleAccordion() {
+            const accordion = document.getElementById('people-accordion');
+            accordion.innerHTML = '';
+            
+            graphData.people.forEach((person, index) => {
+                const initial = person.name.charAt(0).toUpperCase();
+                const tasks = graphData.person_tasks[person.id] || [];
+                
+                const li = document.createElement('li');
+                li.className = 'accordion-item';
+                li.innerHTML = `
+                    <div class="accordion-header" data-person="${person.id}">
+                        <div class="accordion-title">
+                            <div class="person-icon">${initial}</div>
+                            <div class="accordion-info">
+                                <div class="person-name">${person.name}</div>
+                                <div class="person-email">${person.email}</div>
+                            </div>
+                        </div>
+                        <div class="accordion-toggle">▼</div>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="task-list">
+                            ${tasks.length === 0 ? '<p style="color: #718096; font-size: 13px;">No tasks</p>' : ''}
+                            ${tasks.map(task => `
+                                <div class="task-item ${task.priority}" data-task="${task.id}">
+                                    <div class="task-title">${task.label}</div>
+                                    <div class="task-meta">
+                                        <span class="badge ${task.priority}">${task.priority}</span>
+                                        <span>${task.status}</span>
+                                        ${task.due_date !== 'No deadline' ? `<span>📅 ${task.due_date.split('T')[0]}</span>` : ''}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                accordion.appendChild(li);
+            });
+            
+            // Add click handlers
+            document.querySelectorAll('.accordion-header').forEach(header => {
+                header.addEventListener('click', function() {
+                    const personId = this.dataset.person;
+                    toggleAccordion(this);
+                    highlightPerson(personId);
+                });
+            });
+            
+            // Add task click handlers
+            document.querySelectorAll('.task-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const taskId = this.dataset.task;
+                    showTaskDetails(taskId);
+                });
+            });
+        }
+        
+        // Toggle accordion
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const toggle = header.querySelector('.accordion-toggle');
+            const isOpen = content.classList.contains('show');
+            
+            // Close all others
+            document.querySelectorAll('.accordion-content').forEach(c => {
+                c.classList.remove('show');
+            });
+            document.querySelectorAll('.accordion-toggle').forEach(t => {
+                t.classList.remove('open');
+            });
+            document.querySelectorAll('.accordion-header').forEach(h => {
+                h.classList.remove('active');
+            });
+            
+            // Toggle current
+            if (!isOpen) {
+                content.classList.add('show');
+                toggle.classList.add('open');
+                header.classList.add('active');
+            }
+        }
+        
+        // Highlight person in graph
+        function highlightPerson(personId) {
+            selectedPerson = personId;
+            
+            // Reset all nodes
+            d3.selectAll('.node').attr('opacity', 0.3);
+            d3.selectAll('.link').attr('opacity', 0.1);
+            
+            // Highlight selected person and related nodes
+            const relatedNodes = new Set([personId]);
+            
+            graphData.edges.forEach(edge => {
+                if (edge.source === personId || edge.target === personId) {
+                    relatedNodes.add(edge.source);
+                    relatedNodes.add(edge.target);
+                    
+                    // Highlight edge
+                    d3.selectAll('.link')
+                        .filter(d => d.source.id === edge.source && d.target.id === edge.target)
+                        .attr('opacity', 1)
+                        .classed('highlighted', true);
+                }
+            });
+            
+            // Highlight nodes
+            d3.selectAll('.node')
+                .filter(d => relatedNodes.has(d.id))
+                .attr('opacity', 1);
+        }
+        
+        // Render graph using D3
+        function renderGraph() {
+            const container = document.getElementById('graph-container');
+            const svg = d3.select('#graph-svg');
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+            
+            svg.attr('viewBox', [0, 0, width, height]);
+            
+            // Clear existing
+            svg.selectAll('*').remove();
+            
+            // Define arrow marker
+            svg.append('defs').append('marker')
+                .attr('id', 'arrowhead')
+                .attr('viewBox', '-10 -5 10 10')
+                .attr('refX', 20)
+                .attr('refY', 0)
+                .attr('markerWidth', 6)
+                .attr('markerHeight', 6)
+                .attr('orient', 'auto')
+                .append('path')
+                .attr('d', 'M-10,-5L0,0L-10,5')
+                .attr('fill', '#cbd5e0');
+            
+            // Create force simulation
+            const simulation = d3.forceSimulation(graphData.nodes)
+                .force('link', d3.forceLink(graphData.edges)
+                    .id(d => d.id)
+                    .distance(150))
+                .force('charge', d3.forceManyBody().strength(-300))
+                .force('center', d3.forceCenter(width / 2, height / 2))
+                .force('collision', d3.forceCollide().radius(40));
+            
+            // Create container group for zoom
+            const g = svg.append('g');
+            
+            // Add zoom behavior
+            const zoom = d3.zoom()
+                .scaleExtent([0.1, 4])
+                .on('zoom', (event) => {
+                    g.attr('transform', event.transform);
+                });
+            
+            svg.call(zoom);
+            
+            // Store zoom for controls
+            window.graphZoom = zoom;
+            window.graphSvg = svg;
+            
+            // Draw links
+            const link = g.append('g')
+                .selectAll('path')
+                .data(graphData.edges)
+                .join('path')
+                .attr('class', 'link');
+            
+            // Draw nodes
+            const node = g.append('g')
+                .selectAll('g')
+                .data(graphData.nodes)
+                .join('g')
+                .attr('class', 'node')
+                .call(drag(simulation));
+            
+            // Add circles
+            node.append('circle')
+                .attr('r', d => d.type === 'person' ? 25 : 15)
+                .attr('fill', d => {
+                    if (d.type === 'person') return '#4299e1';
+                    const priority = d.data.priority;
+                    if (priority === 'high') return '#ff6b6b';
+                    if (priority === 'medium') return '#ffd93d';
+                    return '#51cf66';
+                })
+                .attr('stroke', d => d.type === 'person' ? '#2b6cb0' : '#fff')
+                .attr('stroke-width', 2);
+            
+            // Add labels
+            node.append('text')
+                .text(d => {
+                    if (d.type === 'person') {
+                        return d.data.name.split(' ').map(n => n[0]).join('');
+                    }
+                    return d.label.substring(0, 15) + '...';
+                })
+                .attr('text-anchor', 'middle')
+                .attr('dy', d => d.type === 'person' ? 5 : 40)
+                .attr('font-size', d => d.type === 'person' ? '12px' : '10px')
+                .attr('fill', d => d.type === 'person' ? '#fff' : '#2d3748')
+                .attr('font-weight', 'bold');
+            
+            // Add hover events
+            node.on('mouseenter', function(event, d) {
+                showTooltip(event, d);
+                d3.select(this).select('circle').attr('stroke-width', 4);
+            })
+            .on('mouseleave', function() {
+                hideTooltip();
+                d3.select(this).select('circle').attr('stroke-width', 2);
+            })
+            .on('click', function(event, d) {
+                if (d.type === 'person') {
+                    highlightPerson(d.id);
+                    // Scroll to person in sidebar
+                    const header = document.querySelector(`[data-person="${d.id}"]`);
+                    if (header) {
+                        header.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        toggleAccordion(header);
+                    }
+                }
+            });
+            
+            // Update positions on tick
+            simulation.on('tick', () => {
+                link.attr('d', d => {
+                    const dx = d.target.x - d.source.x;
+                    const dy = d.target.y - d.source.y;
+                    const dr = Math.sqrt(dx * dx + dy * dy);
+                    return `M${d.source.x},${d.source.y}L${d.target.x},${d.target.y}`;
+                });
+                
+                node.attr('transform', d => `translate(${d.x},${d.y})`);
+            });
+            
+            // Drag behavior
+            function drag(simulation) {
+                function dragstarted(event, d) {
+                    if (!event.active) simulation.alphaTarget(0.3).restart();
+                    d.fx = d.x;
+                    d.fy = d.y;
+                }
+                
+                function dragged(event, d) {
+                    d.fx = event.x;
+                    d.fy = event.y;
+                }
+                
+                function dragended(event, d) {
+                    if (!event.active) simulation.alphaTarget(0);
+                    d.fx = null;
+                    d.fy = null;
+                }
+                
+                return d3.drag()
+                    .on('start', dragstarted)
+                    .on('drag', dragged)
+                    .on('end', dragended);
+            }
+        }
+        
+        // Show tooltip
+        function showTooltip(event, d) {
+            const tooltip = document.getElementById('tooltip');
+            const title = tooltip.querySelector('.tooltip-title');
+            const content = tooltip.querySelector('.tooltip-content');
+            
+            if (d.type === 'person') {
+                title.textContent = d.data.name;
+                content.innerHTML = `
+                    <div class="tooltip-row">
+                        <span class="tooltip-label">Email:</span>
+                        <span>${d.data.email || 'N/A'}</span>
+                    </div>
+                    <div class="tooltip-row">
+                        <span class="tooltip-label">Role:</span>
+                        <span>${d.data.role || 'N/A'}</span>
+                    </div>
+                `;
+            } else if (d.type === 'task') {
+                title.textContent = d.label;
+                content.innerHTML = `
+                    <div class="tooltip-row">
+                        <span class="tooltip-label">Status:</span>
+                        <span>${d.data.status}</span>
+                    </div>
+                    <div class="tooltip-row">
+                        <span class="tooltip-label">Priority:</span>
+                        <span class="badge ${d.data.priority}">${d.data.priority}</span>
+                    </div>
+                    <div class="tooltip-row">
+                        <span class="tooltip-label">Due:</span>
+                        <span>${d.data.due_date !== 'No deadline' ? d.data.due_date.split('T')[0] : 'No deadline'}</span>
+                    </div>
+                    ${d.data.description ? `<div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #e1e8ed;"><strong>Description:</strong><br>${d.data.description}</div>` : ''}
+                `;
+            }
+            
+            tooltip.style.left = (event.pageX + 15) + 'px';
+            tooltip.style.top = (event.pageY + 15) + 'px';
+            tooltip.classList.add('show');
+        }
+        
+        // Hide tooltip
+        function hideTooltip() {
+            document.getElementById('tooltip').classList.remove('show');
+        }
+        
+        // Zoom controls
+        function zoomIn() {
+            window.graphSvg.transition().call(window.graphZoom.scaleBy, 1.3);
+        }
+        
+        function zoomOut() {
+            window.graphSvg.transition().call(window.graphZoom.scaleBy, 0.7);
+        }
+        
+        function resetZoom() {
+            window.graphSvg.transition().call(window.graphZoom.transform, d3.zoomIdentity);
+            
+            // Reset highlights
+            d3.selectAll('.node').attr('opacity', 1);
+            d3.selectAll('.link').attr('opacity', 1).classed('highlighted', false);
+            selectedPerson = null;
+        }
+        
+        // Render tasks view
+        function renderTasksView() {
+            updateTaskStats();
+            renderTasksList();
+        }
+        
+        // Update task statistics
+        function updateTaskStats() {
+            const tasks = graphData.tasks;
+            document.getElementById('total-tasks').textContent = tasks.length;
+            document.getElementById('open-tasks').textContent = tasks.filter(t => t.status === 'open').length;
+            document.getElementById('high-priority-tasks').textContent = tasks.filter(t => t.priority === 'high').length;
+            
+            // Calculate overdue
+            const now = new Date();
+            const overdue = tasks.filter(t => {
+                if (t.due_date === 'No deadline' || t.status !== 'open') return false;
+                const dueDate = new Date(t.due_date);
+                return dueDate < now;
+            }).length;
+            document.getElementById('overdue-tasks').textContent = overdue;
+        }
+        
+        // Render tasks list
+        function renderTasksList() {
+            const tasksList = document.getElementById('tasks-list');
+            let tasks = [...graphData.tasks];
+            
+            // Apply filters
+            if (currentFilter !== 'all') {
+                if (currentFilter === 'high' || currentFilter === 'medium' || currentFilter === 'low') {
+                    tasks = tasks.filter(t => t.priority === currentFilter);
+                } else {
+                    tasks = tasks.filter(t => t.status === currentFilter);
+                }
+            }
+            
+            // Apply sorting
+            tasks = sortTasks(tasks, currentSort);
+            
+            tasksList.innerHTML = tasks.map(task => {
+                const personName = getPersonName(task.assigner) || getPersonName(task.assignee) || 'Unassigned';
+                const dueDate = task.due_date !== 'No deadline' ? task.due_date.split('T')[0] : 'No deadline';
+                
+                return `
+                    <div class="task-table-row" data-task="${task.id}">
+                        <div class="task-description">${task.label}</div>
+                        <div class="task-priority">
+                            <span class="badge ${task.priority}">${task.priority}</span>
+                        </div>
+                        <div class="task-status">${task.status}</div>
+                        <div class="task-date">${dueDate}</div>
+                        <div class="task-person">${personName}</div>
+                    </div>
+                `;
+            }).join('');
+            
+            // Add click handlers
+            document.querySelectorAll('.task-table-row').forEach(row => {
+                row.addEventListener('click', function() {
+                    const taskId = this.dataset.task;
+                    showTaskDetails(taskId);
+                });
+            });
+        }
+        
+        // Sort tasks
+        function sortTasks(tasks, sortBy) {
+            return tasks.sort((a, b) => {
+                if (sortBy === 'priority') {
+                    const priorityOrder = { high: 0, medium: 1, low: 2 };
+                    return priorityOrder[a.priority] - priorityOrder[b.priority];
+                } else if (sortBy === 'date') {
+                    if (a.due_date === 'No deadline') return 1;
+                    if (b.due_date === 'No deadline') return -1;
+                    return new Date(a.due_date) - new Date(b.due_date);
+                } else if (sortBy === 'person') {
+                    const nameA = getPersonName(a.assigner) || '';
+                    const nameB = getPersonName(b.assigner) || '';
+                    return nameA.localeCompare(nameB);
+                } else if (sortBy === 'status') {
+                    return a.status.localeCompare(b.status);
+                }
+                return 0;
+            });
+        }
+        
+        // Get person name by ID
+        function getPersonName(personId) {
+            const person = graphData.people.find(p => p.id === personId);
+            return person ? person.name : null;
+        }
+        
+        // Show task details
+        function showTaskDetails(taskId) {
+            const task = graphData.tasks.find(t => t.id === taskId);
+            if (!task) return;
+            
+            alert(`Task: ${task.label}\n\nDescription: ${task.description}\n\nStatus: ${task.status}\nPriority: ${task.priority}\nDue Date: ${task.due_date}`);
+        }
+        
+        // Render flowcharts view
+        function renderFlowchartsView() {
+            const list = document.getElementById('flowcharts-list');
+            
+            if (flowcharts.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: #718096; padding: 40px;">No individual flowcharts available.</p>';
+                return;
+            }
+            
+            list.innerHTML = flowcharts.map(filename => {
+                // Extract person info from filename
+                const match = filename.match(/person_(.+)_flowchart\.html/);
+                if (!match) return '';
+                
+                const personKey = match[1];
+                const person = graphData.people.find(p => p.id.includes(personKey));
+                const name = person ? person.name : personKey.replace(/_/g, ' ');
+                const email = person ? person.email : '';
+                
+                return `
+                    <div class="flowchart-item" onclick="window.open('${filename}', '_blank')">
+                        <div class="flowchart-info">
+                            <div class="flowchart-name">${name}</div>
+                            <div class="flowchart-email">${email}</div>
+                        </div>
+                        <div class="flowchart-icon">→</div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Setup tabs
+        function setupTabs() {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.dataset.tab;
+                    
+                    // Update active tab
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update active pane
+                    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                    document.getElementById(tabName + '-pane').classList.add('active');
+                });
+            });
+        }
+        
+        // Setup search
+        function setupSearch() {
+            document.getElementById('search-people').addEventListener('input', function(e) {
+                const query = e.target.value.toLowerCase();
+                
+                document.querySelectorAll('.accordion-item').forEach(item => {
+                    const header = item.querySelector('.accordion-header');
+                    const name = header.querySelector('.person-name').textContent.toLowerCase();
+                    const email = header.querySelector('.person-email').textContent.toLowerCase();
+                    
+                    if (name.includes(query) || email.includes(query)) {
+                        item.style.display = '';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        }
+        
+        // Setup filters
+        function setupFilters() {
+            document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    currentFilter = this.dataset.filter;
+                    
+                    document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    renderTasksList();
+                });
+            });
+            
+            document.getElementById('sort-tasks').addEventListener('change', function() {
+                currentSort = this.value;
+                renderTasksList();
+            });
+        }
+        
+        // Initialize on load
+        window.addEventListener('load', init);
+        window.addEventListener('resize', () => {
+            renderGraph();
+        });
+    </script>
+</body>
+</html>

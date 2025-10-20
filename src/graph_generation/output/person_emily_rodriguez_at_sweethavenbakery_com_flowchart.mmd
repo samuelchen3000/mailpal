@@ -1,0 +1,32 @@
+graph TD
+    START([Emily Rodriguez's Tasks])
+
+    %% LLM-Generated Next Steps
+    llm_task_person_emily_rodriguez_at_sweethavenbakery_com_0["Consolidate duplicate phone call tasks into a s...\n💡 Eliminates redundancy and e..."]:::llm
+    llm_task_person_emily_rodriguez_at_sweethavenbakery_com_1["Follow up with person_david regarding the speci...\n💡 Ensures that the special or..."]:::llm
+    llm_task_person_emily_rodriguez_at_sweethavenbakery_com_2["Confirm availability with person_sarah for the ...\n💡 Finalizes the meeting sched..."]:::llm
+    llm_task_person_emily_rodriguez_at_sweethavenbakery_com_3["Review and update the task list to reflect curr...\n💡 Maintains organized task ma..."]:::llm
+    llm_task_person_emily_rodriguez_at_sweethavenbakery_com_4["Schedule the consolidated phone call task\n💡 Ensures that the necessary ..."]:::llm
+
+    %% Medium Priority
+    task_992f990a["have her call me at 555-0123"]
+    task_873d626d["this is the special order on our Oct 9 schedule"]
+    task_cb4f59e8["are you available Sunday around 6 PM"]
+    task_b56b84cf["Can you have her call me at 555-0123?"]
+
+    %% Connections
+    START -.-> llm_task_person_emily_rodriguez_at_sweethavenbakery_com_0
+    START -.-> llm_task_person_emily_rodriguez_at_sweethavenbakery_com_1
+    START -.-> llm_task_person_emily_rodriguez_at_sweethavenbakery_com_2
+    START -.-> llm_task_person_emily_rodriguez_at_sweethavenbakery_com_3
+    START -.-> llm_task_person_emily_rodriguez_at_sweethavenbakery_com_4
+    START --> task_992f990a
+    START --> task_873d626d
+    START --> task_cb4f59e8
+    START --> task_b56b84cf
+
+    %% Styling
+    classDef high fill:#ff6b6b,stroke:#333,stroke-width:2px
+    classDef low fill:#51cf66,stroke:#333,stroke-width:2px
+    classDef completed fill:#a0a0a0,stroke:#333,stroke-width:1px
+    classDef llm fill:#9775fa,stroke:#5f3dc4,stroke-width:3px,color:#fff

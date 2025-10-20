@@ -1,0 +1,2264 @@
+{
+  "edges": [
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_mark_johnson_at_flourmill_com",
+      "type": "sends_email",
+      "attributes": {
+        "type": "sends_email",
+        "weight": 2,
+        "metadata": {},
+        "timestamp": "2025-10-01T09:15:00",
+        "email_id": "001",
+        "subject": "Urgent: Flour Order for Holiday Rush",
+        "thread_id": "thread_001"
+      }
+    },
+    {
+      "source": "person_mark_johnson_at_flourmill_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "receives_email",
+      "attributes": {
+        "type": "receives_email",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-01T09:15:00",
+        "email_id": "001",
+        "subject": "Urgent: Flour Order for Holiday Rush",
+        "thread_id": "thread_001"
+      }
+    },
+    {
+      "source": "person_mark_johnson_at_flourmill_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "sends_email",
+      "attributes": {
+        "type": "sends_email",
+        "weight": 1,
+        "metadata": {},
+        "timestamp": "2025-10-01T14:30:00",
+        "email_id": "002",
+        "subject": "Re: Urgent: Flour Order for Holiday Rush",
+        "thread_id": "thread_001"
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_mark_johnson_at_flourmill_com",
+      "type": "receives_email",
+      "attributes": {
+        "type": "receives_email",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-01T14:30:00",
+        "email_id": "002",
+        "subject": "Re: Urgent: Flour Order for Holiday Rush",
+        "thread_id": "thread_001"
+      }
+    },
+    {
+      "source": "002",
+      "target": "001",
+      "type": "replies_to",
+      "attributes": {
+        "type": "replies_to",
+        "weight": 1.0,
+        "metadata": {
+          "reply_type": "direct"
+        },
+        "timestamp": "2025-10-01T14:30:00",
+        "email_id": "002",
+        "subject": "Re: Urgent: Flour Order for Holiday Rush",
+        "thread_id": "thread_001"
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_mark_johnson_at_flourmill_com",
+      "type": "sends_email",
+      "attributes": {
+        "type": "sends_email",
+        "weight": 2,
+        "metadata": {},
+        "timestamp": "2025-10-01T15:45:00",
+        "email_id": "003",
+        "subject": "Re: Urgent: Flour Order for Holiday Rush",
+        "thread_id": "thread_001"
+      }
+    },
+    {
+      "source": "person_mark_johnson_at_flourmill_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "receives_email",
+      "attributes": {
+        "type": "receives_email",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-01T15:45:00",
+        "email_id": "003",
+        "subject": "Re: Urgent: Flour Order for Holiday Rush",
+        "thread_id": "thread_001"
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_david_kim_at_sweethavenbakery_com",
+      "type": "cc_on_email",
+      "attributes": {
+        "type": "cc_on_email",
+        "weight": 0.5,
+        "metadata": {},
+        "timestamp": "2025-10-01T15:45:00",
+        "email_id": "003",
+        "subject": "Re: Urgent: Flour Order for Holiday Rush",
+        "thread_id": "thread_001"
+      }
+    },
+    {
+      "source": "003",
+      "target": "002",
+      "type": "replies_to",
+      "attributes": {
+        "type": "replies_to",
+        "weight": 1.0,
+        "metadata": {
+          "reply_type": "direct"
+        },
+        "timestamp": "2025-10-01T15:45:00",
+        "email_id": "003",
+        "subject": "Re: Urgent: Flour Order for Holiday Rush",
+        "thread_id": "thread_001"
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "sends_email",
+      "attributes": {
+        "type": "sends_email",
+        "weight": 2,
+        "metadata": {},
+        "timestamp": "2025-10-02T08:00:00",
+        "email_id": "004",
+        "subject": "Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_david_kim_at_sweethavenbakery_com",
+      "type": "receives_email",
+      "attributes": {
+        "type": "receives_email",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-02T08:00:00",
+        "email_id": "004",
+        "subject": "Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "type": "sends_email",
+      "attributes": {
+        "type": "sends_email",
+        "weight": 2,
+        "metadata": {},
+        "timestamp": "2025-10-02T08:00:00",
+        "email_id": "004",
+        "subject": "Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "target": "person_david_kim_at_sweethavenbakery_com",
+      "type": "receives_email",
+      "attributes": {
+        "type": "receives_email",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-02T08:00:00",
+        "email_id": "004",
+        "subject": "Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "target": "person_david_kim_at_sweethavenbakery_com",
+      "type": "sends_email",
+      "attributes": {
+        "type": "sends_email",
+        "weight": 1,
+        "metadata": {},
+        "timestamp": "2025-10-02T10:30:00",
+        "email_id": "005",
+        "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "type": "receives_email",
+      "attributes": {
+        "type": "receives_email",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-02T10:30:00",
+        "email_id": "005",
+        "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "cc_on_email",
+      "attributes": {
+        "type": "cc_on_email",
+        "weight": 0.5,
+        "metadata": {},
+        "timestamp": "2025-10-02T10:30:00",
+        "email_id": "005",
+        "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "005",
+      "target": "004",
+      "type": "replies_to",
+      "attributes": {
+        "type": "replies_to",
+        "weight": 1.0,
+        "metadata": {
+          "reply_type": "direct"
+        },
+        "timestamp": "2025-10-02T10:30:00",
+        "email_id": "005",
+        "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_lisa_wong_at_sugarsweet_com",
+      "type": "sends_email",
+      "attributes": {
+        "type": "sends_email",
+        "weight": 2,
+        "metadata": {},
+        "timestamp": "2025-10-03T11:20:00",
+        "email_id": "006",
+        "subject": "Sugar and Chocolate Order",
+        "thread_id": "thread_003"
+      }
+    },
+    {
+      "source": "person_lisa_wong_at_sugarsweet_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "receives_email",
+      "attributes": {
+        "type": "receives_email",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-03T11:20:00",
+        "email_id": "006",
+        "subject": "Sugar and Chocolate Order",
+        "thread_id": "thread_003"
+      }
+    },
+    {
+      "source": "person_lisa_wong_at_sugarsweet_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "sends_email",
+      "attributes": {
+        "type": "sends_email",
+        "weight": 2,
+        "metadata": {},
+        "timestamp": "2025-10-03T16:45:00",
+        "email_id": "007",
+        "subject": "Re: Sugar and Chocolate Order",
+        "thread_id": "thread_003"
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_lisa_wong_at_sugarsweet_com",
+      "type": "receives_email",
+      "attributes": {
+        "type": "receives_email",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-03T16:45:00",
+        "email_id": "007",
+        "subject": "Re: Sugar and Chocolate Order",
+        "thread_id": "thread_003"
+      }
+    },
+    {
+      "source": "007",
+      "target": "006",
+      "type": "replies_to",
+      "attributes": {
+        "type": "replies_to",
+        "weight": 1.0,
+        "metadata": {
+          "reply_type": "direct"
+        },
+        "timestamp": "2025-10-03T16:45:00",
+        "email_id": "007",
+        "subject": "Re: Sugar and Chocolate Order",
+        "thread_id": "thread_003"
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "type": "sends_email",
+      "attributes": {
+        "type": "sends_email",
+        "weight": 1,
+        "metadata": {},
+        "timestamp": "2025-10-03T09:15:00",
+        "email_id": "008",
+        "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "receives_email",
+      "attributes": {
+        "type": "receives_email",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-03T09:15:00",
+        "email_id": "008",
+        "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_david_kim_at_sweethavenbakery_com",
+      "type": "sends_email",
+      "attributes": {
+        "type": "sends_email",
+        "weight": 1,
+        "metadata": {},
+        "timestamp": "2025-10-03T09:15:00",
+        "email_id": "008",
+        "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "receives_email",
+      "attributes": {
+        "type": "receives_email",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-03T09:15:00",
+        "email_id": "008",
+        "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "008",
+      "target": "005",
+      "type": "replies_to",
+      "attributes": {
+        "type": "replies_to",
+        "weight": 1.0,
+        "metadata": {
+          "reply_type": "direct"
+        },
+        "timestamp": "2025-10-03T09:15:00",
+        "email_id": "008",
+        "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "sends_email",
+      "attributes": {
+        "type": "sends_email",
+        "weight": 2,
+        "metadata": {},
+        "timestamp": "2025-10-03T14:00:00",
+        "email_id": "009",
+        "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_david_kim_at_sweethavenbakery_com",
+      "type": "receives_email",
+      "attributes": {
+        "type": "receives_email",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-03T14:00:00",
+        "email_id": "009",
+        "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "type": "sends_email",
+      "attributes": {
+        "type": "sends_email",
+        "weight": 2,
+        "metadata": {},
+        "timestamp": "2025-10-03T14:00:00",
+        "email_id": "009",
+        "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "target": "person_david_kim_at_sweethavenbakery_com",
+      "type": "receives_email",
+      "attributes": {
+        "type": "receives_email",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-03T14:00:00",
+        "email_id": "009",
+        "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "009",
+      "target": "008",
+      "type": "replies_to",
+      "attributes": {
+        "type": "replies_to",
+        "weight": 1.0,
+        "metadata": {
+          "reply_type": "direct"
+        },
+        "timestamp": "2025-10-03T14:00:00",
+        "email_id": "009",
+        "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+        "thread_id": "thread_002"
+      }
+    },
+    {
+      "source": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "target": "person_rachel_green_at_thegrandhotel_com",
+      "type": "sends_email",
+      "attributes": {
+        "type": "sends_email",
+        "weight": 1,
+        "metadata": {},
+        "timestamp": "2025-10-04T10:30:00",
+        "email_id": "010",
+        "subject": "Wedding Cake - Stevens/Martinez Wedding",
+        "thread_id": "thread_004"
+      }
+    },
+    {
+      "source": "person_rachel_green_at_thegrandhotel_com",
+      "target": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "type": "receives_email",
+      "attributes": {
+        "type": "receives_email",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-04T10:30:00",
+        "email_id": "010",
+        "subject": "Wedding Cake - Stevens/Martinez Wedding",
+        "thread_id": "thread_004"
+      }
+    },
+    {
+      "source": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "target": "person_david_kim_at_sweethavenbakery_com",
+      "type": "cc_on_email",
+      "attributes": {
+        "type": "cc_on_email",
+        "weight": 0.5,
+        "metadata": {},
+        "timestamp": "2025-10-04T10:30:00",
+        "email_id": "010",
+        "subject": "Wedding Cake - Stevens/Martinez Wedding",
+        "thread_id": "thread_004"
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_lisa_wong_at_sugarsweet_com",
+      "type": "sends_email",
+      "attributes": {
+        "type": "sends_email",
+        "weight": 2,
+        "metadata": {},
+        "timestamp": "2025-10-04T08:45:00",
+        "email_id": "011",
+        "subject": "Re: Sugar and Chocolate Order",
+        "thread_id": "thread_003"
+      }
+    },
+    {
+      "source": "person_lisa_wong_at_sugarsweet_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "receives_email",
+      "attributes": {
+        "type": "receives_email",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-04T08:45:00",
+        "email_id": "011",
+        "subject": "Re: Sugar and Chocolate Order",
+        "thread_id": "thread_003"
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_david_kim_at_sweethavenbakery_com",
+      "type": "cc_on_email",
+      "attributes": {
+        "type": "cc_on_email",
+        "weight": 0.5,
+        "metadata": {},
+        "timestamp": "2025-10-04T08:45:00",
+        "email_id": "011",
+        "subject": "Re: Sugar and Chocolate Order",
+        "thread_id": "thread_003"
+      }
+    },
+    {
+      "source": "011",
+      "target": "007",
+      "type": "replies_to",
+      "attributes": {
+        "type": "replies_to",
+        "weight": 1.0,
+        "metadata": {
+          "reply_type": "direct"
+        },
+        "timestamp": "2025-10-04T08:45:00",
+        "email_id": "011",
+        "subject": "Re: Sugar and Chocolate Order",
+        "thread_id": "thread_003"
+      }
+    },
+    {
+      "source": "person_rachel_green_at_thegrandhotel_com",
+      "target": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "type": "sends_email",
+      "attributes": {
+        "type": "sends_email",
+        "weight": 1,
+        "metadata": {},
+        "timestamp": "2025-10-04T15:20:00",
+        "email_id": "012",
+        "subject": "Re: Wedding Cake - Stevens/Martinez Wedding",
+        "thread_id": "thread_004"
+      }
+    },
+    {
+      "source": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "target": "person_rachel_green_at_thegrandhotel_com",
+      "type": "receives_email",
+      "attributes": {
+        "type": "receives_email",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-04T15:20:00",
+        "email_id": "012",
+        "subject": "Re: Wedding Cake - Stevens/Martinez Wedding",
+        "thread_id": "thread_004"
+      }
+    },
+    {
+      "source": "012",
+      "target": "010",
+      "type": "replies_to",
+      "attributes": {
+        "type": "replies_to",
+        "weight": 1.0,
+        "metadata": {
+          "reply_type": "direct"
+        },
+        "timestamp": "2025-10-04T15:20:00",
+        "email_id": "012",
+        "subject": "Re: Wedding Cake - Stevens/Martinez Wedding",
+        "thread_id": "thread_004"
+      }
+    },
+    {
+      "source": "person_lisa_wong_at_sugarsweet_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "sends_email",
+      "attributes": {
+        "type": "sends_email",
+        "weight": 2,
+        "metadata": {},
+        "timestamp": "2025-10-04T17:00:00",
+        "email_id": "013",
+        "subject": "Re: Sugar and Chocolate Order",
+        "thread_id": "thread_003"
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_lisa_wong_at_sugarsweet_com",
+      "type": "receives_email",
+      "attributes": {
+        "type": "receives_email",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-04T17:00:00",
+        "email_id": "013",
+        "subject": "Re: Sugar and Chocolate Order",
+        "thread_id": "thread_003"
+      }
+    },
+    {
+      "source": "person_lisa_wong_at_sugarsweet_com",
+      "target": "person_david_kim_at_sweethavenbakery_com",
+      "type": "cc_on_email",
+      "attributes": {
+        "type": "cc_on_email",
+        "weight": 0.5,
+        "metadata": {},
+        "timestamp": "2025-10-04T17:00:00",
+        "email_id": "013",
+        "subject": "Re: Sugar and Chocolate Order",
+        "thread_id": "thread_003"
+      }
+    },
+    {
+      "source": "013",
+      "target": "011",
+      "type": "replies_to",
+      "attributes": {
+        "type": "replies_to",
+        "weight": 1.0,
+        "metadata": {
+          "reply_type": "direct"
+        },
+        "timestamp": "2025-10-04T17:00:00",
+        "email_id": "013",
+        "subject": "Re: Sugar and Chocolate Order",
+        "thread_id": "thread_003"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_2fba4bab",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.102691",
+        "task_id": "task_2fba4bab",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_66dc5de4",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.102706",
+        "task_id": "task_66dc5de4",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_4862bfa5",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.102712",
+        "task_id": "task_4862bfa5",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_242d4535",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.119127",
+        "task_id": "task_242d4535",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_50418eea",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.119137",
+        "task_id": "task_50418eea",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_mark.johnson_at_flourmill.com",
+      "target": "task_806c359b",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.120168",
+        "task_id": "task_806c359b",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_mark.johnson_at_flourmill.com",
+      "target": "task_ffc3fcf2",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.120175",
+        "task_id": "task_ffc3fcf2",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "task_ffc3fcf2",
+      "target": "person_good",
+      "type": "assigned_to",
+      "attributes": {
+        "type": "assigned_to",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.120175",
+        "task_id": "task_ffc3fcf2",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_mark.johnson_at_flourmill.com",
+      "target": "task_0b1d4992",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.120180",
+        "task_id": "task_0b1d4992",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "task_0b1d4992",
+      "target": "person_we",
+      "type": "assigned_to",
+      "attributes": {
+        "type": "assigned_to",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.120180",
+        "task_id": "task_0b1d4992",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_9ba8acfe",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.137965",
+        "task_id": "task_9ba8acfe",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_3d492e1e",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.137977",
+        "task_id": "task_3d492e1e",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_ebdb37fd",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.137983",
+        "task_id": "task_ebdb37fd",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "task_ebdb37fd",
+      "target": "person_deliver",
+      "type": "assigned_to",
+      "attributes": {
+        "type": "assigned_to",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.137983",
+        "task_id": "task_ebdb37fd",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_d0e55c58",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.137988",
+        "task_id": "task_d0e55c58",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "task_d0e55c58",
+      "target": "person_david",
+      "type": "assigned_to",
+      "attributes": {
+        "type": "assigned_to",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.137988",
+        "task_id": "task_d0e55c58",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_150c2786",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.146674",
+        "task_id": "task_150c2786",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_david.kim_at_sweethavenbakery.com",
+      "target": "task_59147365",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.148404",
+        "task_id": "task_59147365",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_david.kim_at_sweethavenbakery.com",
+      "target": "task_c79f3df5",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.148411",
+        "task_id": "task_c79f3df5",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_david.kim_at_sweethavenbakery.com",
+      "target": "task_fe175ea6",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.148415",
+        "task_id": "task_fe175ea6",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_emily.rodriguez_at_sweethavenbakery.com",
+      "target": "task_cb4f59e8",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.182749",
+        "task_id": "task_cb4f59e8",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "task_cb4f59e8",
+      "target": "person_sarah",
+      "type": "assigned_to",
+      "attributes": {
+        "type": "assigned_to",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.182749",
+        "task_id": "task_cb4f59e8",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_6693b0f0",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.197626",
+        "task_id": "task_6693b0f0",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_6529798d",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.197634",
+        "task_id": "task_6529798d",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_e6cc75e0",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.212441",
+        "task_id": "task_e6cc75e0",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_988b61d1",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.212453",
+        "task_id": "task_988b61d1",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_04890f9d",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.235311",
+        "task_id": "task_04890f9d",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_cf7d9e4c",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.235324",
+        "task_id": "task_cf7d9e4c",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_491a2aca",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.235329",
+        "task_id": "task_491a2aca",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_895c06a0",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.235335",
+        "task_id": "task_895c06a0",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "task_895c06a0",
+      "target": "person_david",
+      "type": "assigned_to",
+      "attributes": {
+        "type": "assigned_to",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.235335",
+        "task_id": "task_895c06a0",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_afc67dd6",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.253244",
+        "task_id": "task_afc67dd6",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_8b2a2155",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.253257",
+        "task_id": "task_8b2a2155",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_david.kim_at_sweethavenbakery.com",
+      "target": "task_59bfbfb6",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.253469",
+        "task_id": "task_59bfbfb6",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "task_59bfbfb6",
+      "target": "person_added",
+      "type": "assigned_to",
+      "attributes": {
+        "type": "assigned_to",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.253469",
+        "task_id": "task_59bfbfb6",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_emily.rodriguez_at_sweethavenbakery.com",
+      "target": "task_992f990a",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.271147",
+        "task_id": "task_992f990a",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_emily.rodriguez_at_sweethavenbakery.com",
+      "target": "task_873d626d",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.271154",
+        "task_id": "task_873d626d",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "task_873d626d",
+      "target": "person_david",
+      "type": "assigned_to",
+      "attributes": {
+        "type": "assigned_to",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.271154",
+        "task_id": "task_873d626d",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_emily.rodriguez_at_sweethavenbakery.com",
+      "target": "task_b56b84cf",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.295523",
+        "task_id": "task_b56b84cf",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_916e0be7",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.295633",
+        "task_id": "task_916e0be7",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_2222ba08",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.295638",
+        "task_id": "task_2222ba08",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_ef4bb152",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.295643",
+        "task_id": "task_ef4bb152",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "task_ef4bb152",
+      "target": "person_david",
+      "type": "assigned_to",
+      "attributes": {
+        "type": "assigned_to",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.295643",
+        "task_id": "task_ef4bb152",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_ac040f4e",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.304751",
+        "task_id": "task_ac040f4e",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah.chen_at_sweethavenbakery.com",
+      "target": "task_8b0b12e1",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.304758",
+        "task_id": "task_8b0b12e1",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_rachel.green_at_thegrandhotel.com",
+      "target": "task_805e90e9",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.304931",
+        "task_id": "task_805e90e9",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "task_805e90e9",
+      "target": "person_james",
+      "type": "assigned_to",
+      "attributes": {
+        "type": "assigned_to",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.304931",
+        "task_id": "task_805e90e9",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_rachel.green_at_thegrandhotel.com",
+      "target": "task_3a2ac486",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.304939",
+        "task_id": "task_3a2ac486",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "task_3a2ac486",
+      "target": "person_excited",
+      "type": "assigned_to",
+      "attributes": {
+        "type": "assigned_to",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.304939",
+        "task_id": "task_3a2ac486",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_rachel.green_at_thegrandhotel.com",
+      "target": "task_07a7e0d5",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.322559",
+        "task_id": "task_07a7e0d5",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_rachel.green_at_thegrandhotel.com",
+      "target": "task_28a50a0d",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.322572",
+        "task_id": "task_28a50a0d",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_lisa.wong_at_sugarsweet.com",
+      "target": "task_d19aa101",
+      "type": "assigns_task",
+      "attributes": {
+        "type": "assigns_task",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.322703",
+        "task_id": "task_d19aa101",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "task_d19aa101",
+      "target": "person_invoice",
+      "type": "assigned_to",
+      "attributes": {
+        "type": "assigned_to",
+        "weight": 1.0,
+        "metadata": {},
+        "timestamp": "2025-10-17T20:53:52.322703",
+        "task_id": "task_d19aa101",
+        "priority": "medium",
+        "status": "open"
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_mark_johnson_at_flourmill_com",
+      "type": "requests_approval",
+      "attributes": {
+        "type": "requests_approval",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Re: Urgent: Flour Order for Holiday Rush"
+        },
+        "timestamp": "2025-10-01T15:45:00",
+        "approval_id": "003",
+        "approval_code": "SHB-2025-087",
+        "status": "approved",
+        "approval_category": "financial"
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_david_kim_at_sweethavenbakery_com",
+      "type": "notifies_approval",
+      "attributes": {
+        "type": "notifies_approval",
+        "weight": 0.5,
+        "metadata": {
+          "notification_type": "cc_on_approval",
+          "subject": "Re: Urgent: Flour Order for Holiday Rush"
+        },
+        "timestamp": "2025-10-01T15:45:00",
+        "approval_id": "003",
+        "approval_code": "SHB-2025-087",
+        "status": "approved",
+        "approval_category": "financial"
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "confirms",
+      "attributes": {
+        "type": "confirms",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Re: Weekly Baking Schedule - Oct 7-13"
+        },
+        "timestamp": "2025-10-03T14:00:00",
+        "approval_id": "009",
+        "approval_code": null,
+        "status": "requested",
+        "approval_category": "procurement"
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "type": "confirms",
+      "attributes": {
+        "type": "confirms",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Re: Weekly Baking Schedule - Oct 7-13"
+        },
+        "timestamp": "2025-10-03T14:00:00",
+        "approval_id": "009",
+        "approval_code": null,
+        "status": "requested",
+        "approval_category": "procurement"
+      }
+    },
+    {
+      "source": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "target": "person_rachel_green_at_thegrandhotel_com",
+      "type": "confirms",
+      "attributes": {
+        "type": "confirms",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Wedding Cake - Stevens/Martinez Wedding"
+        },
+        "timestamp": "2025-10-04T10:30:00",
+        "approval_id": "010",
+        "approval_code": null,
+        "status": "requested",
+        "approval_category": "procurement"
+      }
+    },
+    {
+      "source": "person_rachel_green_at_thegrandhotel_com",
+      "target": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "type": "approves",
+      "attributes": {
+        "type": "approves",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Re: Wedding Cake - Stevens/Martinez Wedding"
+        },
+        "timestamp": "2025-10-04T15:20:00",
+        "approval_id": "012",
+        "approval_code": null,
+        "status": "approved",
+        "approval_category": "general"
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_mark_johnson_at_flourmill_com",
+      "type": "provides_quote",
+      "attributes": {
+        "type": "provides_quote",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Urgent: Flour Order for Holiday Rush",
+          "organizations": {
+            "sender_org": "Sweethavenbakery",
+            "recipient_org": "Flourmill"
+          }
+        },
+        "timestamp": "2025-10-01T09:15:00",
+        "order_id": "001",
+        "amount": null,
+        "items": [
+          "500 lbs all-purpose flour",
+          "300 lbs bread flour",
+          "200 lbs whole wheat flour"
+        ],
+        "status": null
+      }
+    },
+    {
+      "source": "person_mark_johnson_at_flourmill_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "provides_quote",
+      "attributes": {
+        "type": "provides_quote",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Re: Urgent: Flour Order for Holiday Rush",
+          "organizations": {
+            "sender_org": "Flourmill",
+            "recipient_org": "Sweethavenbakery"
+          }
+        },
+        "timestamp": "2025-10-01T14:30:00",
+        "order_id": "002",
+        "amount": 930.0,
+        "items": [
+          "All-purpose flour: $0.85/lb = $425",
+          "Bread flour: $0.95/lb = $285",
+          "Whole wheat: $1.10/lb = $220"
+        ],
+        "status": null
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_mark_johnson_at_flourmill_com",
+      "type": "negotiates_with",
+      "attributes": {
+        "type": "negotiates_with",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Re: Urgent: Flour Order for Holiday Rush",
+          "organizations": {
+            "sender_org": "Sweethavenbakery",
+            "recipient_org": "Flourmill"
+          }
+        },
+        "timestamp": "2025-10-01T15:45:00",
+        "order_id": "003",
+        "amount": null,
+        "items": [
+          "can you process this invoice when it comes through? Approval code: SHB-2025-087",
+          "please proceed with the order. Deliver to our main warehouse at 123 Baker Street."
+        ],
+        "status": null
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "confirms_order",
+      "attributes": {
+        "type": "confirms_order",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Weekly Baking Schedule - Oct 7-13",
+          "organizations": {
+            "sender_org": "Sweethavenbakery",
+            "recipient_org": "Sweethavenbakery"
+          }
+        },
+        "timestamp": "2025-10-02T08:00:00",
+        "order_id": "004",
+        "amount": null,
+        "items": [
+          "200 sourdough loaves (Emily lead)",
+          "150 croissants (Sarah supervising)",
+          "100 baguettes (prep for Tuesday delivery)",
+          "Flour delivery arriving 8 AM - David coordinating",
+          "300 dinner rolls for Romano's Restaurant",
+          "80 cinnamon rolls",
+          "250 sourdough loaves",
+          "120 focaccia",
+          "Special order: 50 custom cakes (wedding) - need all hands",
+          "180 sourdough loaves"
+        ],
+        "status": null
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "type": "confirms_order",
+      "attributes": {
+        "type": "confirms_order",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Weekly Baking Schedule - Oct 7-13",
+          "organizations": {
+            "sender_org": "Sweethavenbakery",
+            "recipient_org": "Sweethavenbakery"
+          }
+        },
+        "timestamp": "2025-10-02T08:00:00",
+        "order_id": "004",
+        "amount": null,
+        "items": [
+          "200 sourdough loaves (Emily lead)",
+          "150 croissants (Sarah supervising)",
+          "100 baguettes (prep for Tuesday delivery)",
+          "Flour delivery arriving 8 AM - David coordinating",
+          "300 dinner rolls for Romano's Restaurant",
+          "80 cinnamon rolls",
+          "250 sourdough loaves",
+          "120 focaccia",
+          "Special order: 50 custom cakes (wedding) - need all hands",
+          "180 sourdough loaves"
+        ],
+        "status": null
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_lisa_wong_at_sugarsweet_com",
+      "type": "requests_quote",
+      "attributes": {
+        "type": "requests_quote",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Sugar and Chocolate Order",
+          "organizations": {
+            "sender_org": "Sweethavenbakery",
+            "recipient_org": "Sugarsweet"
+          }
+        },
+        "timestamp": "2025-10-03T11:20:00",
+        "order_id": "006",
+        "amount": null,
+        "items": [
+          "100 lbs granulated sugar",
+          "50 lbs brown sugar",
+          "30 lbs powdered sugar",
+          "20 lbs dark chocolate chips",
+          "15 lbs milk chocolate chips",
+          "10 lbs cocoa powder",
+          "October."
+        ],
+        "status": null
+      }
+    },
+    {
+      "source": "person_lisa_wong_at_sugarsweet_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "provides_quote",
+      "attributes": {
+        "type": "provides_quote",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Re: Sugar and Chocolate Order",
+          "organizations": {
+            "sender_org": "Sugarsweet",
+            "recipient_org": "Sweethavenbakery"
+          }
+        },
+        "timestamp": "2025-10-03T16:45:00",
+        "order_id": "007",
+        "amount": 438.0,
+        "items": [
+          "Granulated (100 lbs): $65",
+          "Brown (50 lbs): $45",
+          "Powdered (30 lbs): $38",
+          "Dark choc chips (20 lbs): $120",
+          "Milk choc chips (15 lbs): $95",
+          "Cocoa powder (10 lbs): $75"
+        ],
+        "status": null
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "confirms_order",
+      "attributes": {
+        "type": "confirms_order",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+          "organizations": {
+            "sender_org": "Sweethavenbakery",
+            "recipient_org": "Sweethavenbakery"
+          }
+        },
+        "timestamp": "2025-10-03T14:00:00",
+        "order_id": "009",
+        "amount": null,
+        "items": [
+          "I checked with our supplier, we have enough fondant but we're low on piping bags and tips. I'll order more today for Wednesday delivery.",
+          "Mark from Flour Mill just confirmed our delivery is locked in for Tuesday Oct 8 at 8 AM sharp. I'll be there to receive it."
+        ],
+        "status": null
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "type": "confirms_order",
+      "attributes": {
+        "type": "confirms_order",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Re: Weekly Baking Schedule - Oct 7-13",
+          "organizations": {
+            "sender_org": "Sweethavenbakery",
+            "recipient_org": "Sweethavenbakery"
+          }
+        },
+        "timestamp": "2025-10-03T14:00:00",
+        "order_id": "009",
+        "amount": null,
+        "items": [
+          "I checked with our supplier, we have enough fondant but we're low on piping bags and tips. I'll order more today for Wednesday delivery.",
+          "Mark from Flour Mill just confirmed our delivery is locked in for Tuesday Oct 8 at 8 AM sharp. I'll be there to receive it."
+        ],
+        "status": null
+      }
+    },
+    {
+      "source": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "target": "person_rachel_green_at_thegrandhotel_com",
+      "type": "confirms_order",
+      "attributes": {
+        "type": "confirms_order",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Wedding Cake - Stevens/Martinez Wedding",
+          "organizations": {
+            "sender_org": "Sweethavenbakery",
+            "recipient_org": "Thegrandhotel"
+          }
+        },
+        "timestamp": "2025-10-04T10:30:00",
+        "order_id": "010",
+        "amount": null,
+        "items": [
+          "3-tier cake, serves 150",
+          "Flavors: Vanilla/raspberry (tier 1), Chocolate/ganache (tier 2), Lemon/blueberry (tier 3)",
+          "Ivory fondant with gold leaf accents",
+          "Fresh flower decorations (you're providing flowers)",
+          "Delivery: Oct 12 at 2 PM to Grand Hotel ballroom",
+          "0123?",
+          "this is the special order on our Oct 9 schedule. Marking it high priority."
+        ],
+        "status": null
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_lisa_wong_at_sugarsweet_com",
+      "type": "confirms_order",
+      "attributes": {
+        "type": "confirms_order",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Re: Sugar and Chocolate Order",
+          "organizations": {
+            "sender_org": "Sweethavenbakery",
+            "recipient_org": "Sugarsweet"
+          }
+        },
+        "timestamp": "2025-10-04T08:45:00",
+        "order_id": "011",
+        "amount": null,
+        "items": [
+          "if Lisa confirms Oct 11, can you coordinate pickup?"
+        ],
+        "status": null
+      }
+    },
+    {
+      "source": "person_rachel_green_at_thegrandhotel_com",
+      "target": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "type": "negotiates_with",
+      "attributes": {
+        "type": "negotiates_with",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Re: Wedding Cake - Stevens/Martinez Wedding",
+          "organizations": {
+            "sender_org": "Thegrandhotel",
+            "recipient_org": "Sweethavenbakery"
+          }
+        },
+        "timestamp": "2025-10-04T15:20:00",
+        "order_id": "012",
+        "amount": null,
+        "items": [
+          "she's thrilled with your sketches.",
+          "I'll have them ready for you to arrange when you arrive."
+        ],
+        "status": null
+      }
+    },
+    {
+      "source": "person_lisa_wong_at_sugarsweet_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "negotiates_with",
+      "attributes": {
+        "type": "negotiates_with",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Re: Sugar and Chocolate Order",
+          "organizations": {
+            "sender_org": "Sugarsweet",
+            "recipient_org": "Sweethavenbakery"
+          }
+        },
+        "timestamp": "2025-10-04T17:00:00",
+        "order_id": "013",
+        "amount": null,
+        "items": [
+          "that actually helps me out.",
+          "4 PM at our warehouse: 456 Supply Drive."
+        ],
+        "status": null
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_mark_johnson_at_flourmill_com",
+      "type": "schedules_with",
+      "attributes": {
+        "type": "schedules_with",
+        "weight": 1.0,
+        "metadata": {
+          "scheduling_type": "delivery",
+          "subject": "Urgent: Flour Order for Holiday Rush"
+        },
+        "timestamp": "2025-10-01T09:15:00",
+        "event_id": "001",
+        "role": null,
+        "response_status": "pending",
+        "scheduled_time": null,
+        "location": null
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "schedules_with",
+      "attributes": {
+        "type": "schedules_with",
+        "weight": 1.0,
+        "metadata": {
+          "scheduling_type": "delivery",
+          "subject": "Weekly Baking Schedule - Oct 7-13"
+        },
+        "timestamp": "2025-10-02T08:00:00",
+        "event_id": "004",
+        "role": null,
+        "response_status": "pending",
+        "scheduled_time": null,
+        "location": null
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "type": "schedules_with",
+      "attributes": {
+        "type": "schedules_with",
+        "weight": 1.0,
+        "metadata": {
+          "scheduling_type": "delivery",
+          "subject": "Weekly Baking Schedule - Oct 7-13"
+        },
+        "timestamp": "2025-10-02T08:00:00",
+        "event_id": "004",
+        "role": null,
+        "response_status": "pending",
+        "scheduled_time": null,
+        "location": null
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_lisa_wong_at_sugarsweet_com",
+      "type": "schedules_with",
+      "attributes": {
+        "type": "schedules_with",
+        "weight": 1.0,
+        "metadata": {
+          "scheduling_type": "delivery",
+          "subject": "Sugar and Chocolate Order"
+        },
+        "timestamp": "2025-10-03T11:20:00",
+        "event_id": "006",
+        "role": null,
+        "response_status": "pending",
+        "scheduled_time": null,
+        "location": null
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "type": "schedules_with",
+      "attributes": {
+        "type": "schedules_with",
+        "weight": 1.0,
+        "metadata": {
+          "scheduling_type": "interview",
+          "subject": "Re: Weekly Baking Schedule - Oct 7-13"
+        },
+        "timestamp": "2025-10-03T09:15:00",
+        "event_id": "008",
+        "role": null,
+        "response_status": "pending",
+        "scheduled_time": null,
+        "location": null
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_david_kim_at_sweethavenbakery_com",
+      "type": "schedules_with",
+      "attributes": {
+        "type": "schedules_with",
+        "weight": 1.0,
+        "metadata": {
+          "scheduling_type": "interview",
+          "subject": "Re: Weekly Baking Schedule - Oct 7-13"
+        },
+        "timestamp": "2025-10-03T09:15:00",
+        "event_id": "008",
+        "role": null,
+        "response_status": "pending",
+        "scheduled_time": null,
+        "location": null
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "schedules_with",
+      "attributes": {
+        "type": "schedules_with",
+        "weight": 1.0,
+        "metadata": {
+          "scheduling_type": "interview",
+          "subject": "Re: Weekly Baking Schedule - Oct 7-13"
+        },
+        "timestamp": "2025-10-03T14:00:00",
+        "event_id": "009",
+        "role": null,
+        "response_status": "pending",
+        "scheduled_time": null,
+        "location": null
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "type": "schedules_with",
+      "attributes": {
+        "type": "schedules_with",
+        "weight": 1.0,
+        "metadata": {
+          "scheduling_type": "interview",
+          "subject": "Re: Weekly Baking Schedule - Oct 7-13"
+        },
+        "timestamp": "2025-10-03T14:00:00",
+        "event_id": "009",
+        "role": null,
+        "response_status": "pending",
+        "scheduled_time": null,
+        "location": null
+      }
+    },
+    {
+      "source": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "target": "person_rachel_green_at_thegrandhotel_com",
+      "type": "schedules_with",
+      "attributes": {
+        "type": "schedules_with",
+        "weight": 1.0,
+        "metadata": {
+          "scheduling_type": "delivery",
+          "subject": "Wedding Cake - Stevens/Martinez Wedding"
+        },
+        "timestamp": "2025-10-04T10:30:00",
+        "event_id": "010",
+        "role": null,
+        "response_status": "pending",
+        "scheduled_time": null,
+        "location": null
+      }
+    },
+    {
+      "source": "person_rachel_green_at_thegrandhotel_com",
+      "target": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "type": "schedules_with",
+      "attributes": {
+        "type": "schedules_with",
+        "weight": 1.0,
+        "metadata": {
+          "scheduling_type": "delivery",
+          "subject": "Re: Wedding Cake - Stevens/Martinez Wedding"
+        },
+        "timestamp": "2025-10-04T15:20:00",
+        "event_id": "012",
+        "role": null,
+        "response_status": "pending",
+        "scheduled_time": null,
+        "location": null
+      }
+    },
+    {
+      "source": "person_lisa_wong_at_sugarsweet_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "schedules_with",
+      "attributes": {
+        "type": "schedules_with",
+        "weight": 1.0,
+        "metadata": {
+          "scheduling_type": "pickup",
+          "subject": "Re: Sugar and Chocolate Order"
+        },
+        "timestamp": "2025-10-04T17:00:00",
+        "event_id": "013",
+        "role": null,
+        "response_status": "pending",
+        "scheduled_time": null,
+        "location": "our warehouse: 456 Supply Drive"
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_mark_johnson_at_flourmill_com",
+      "type": "requests_confirmation",
+      "attributes": {
+        "type": "requests_confirmation",
+        "weight": 1.0,
+        "metadata": {
+          "has_mentions": false,
+          "subject": "Urgent: Flour Order for Holiday Rush"
+        },
+        "timestamp": "2025-10-01T09:15:00",
+        "activity_id": "001",
+        "activity_type": "delivery",
+        "context": null
+      }
+    },
+    {
+      "source": "person_mark_johnson_at_flourmill_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "requests_confirmation",
+      "attributes": {
+        "type": "requests_confirmation",
+        "weight": 1.0,
+        "metadata": {
+          "has_mentions": false,
+          "subject": "Re: Urgent: Flour Order for Holiday Rush"
+        },
+        "timestamp": "2025-10-01T14:30:00",
+        "activity_id": "002",
+        "activity_type": "procurement",
+        "context": null
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_mark_johnson_at_flourmill_com",
+      "type": "coordinates_with",
+      "attributes": {
+        "type": "coordinates_with",
+        "weight": 1.0,
+        "metadata": {
+          "has_mentions": true,
+          "subject": "Re: Urgent: Flour Order for Holiday Rush"
+        },
+        "timestamp": "2025-10-01T15:45:00",
+        "activity_id": "003",
+        "activity_type": "procurement",
+        "context": null
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_mention_david",
+      "type": "delegates_to",
+      "attributes": {
+        "type": "delegates_to",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Re: Urgent: Flour Order for Holiday Rush"
+        },
+        "timestamp": "2025-10-01T15:45:00",
+        "activity_id": "003",
+        "activity_type": "procurement",
+        "context": "@David - can you process this invoice when it comes through?"
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_sarah_chen_at_sweethavenbakery_com",
+      "type": "requests_confirmation",
+      "attributes": {
+        "type": "requests_confirmation",
+        "weight": 1.0,
+        "metadata": {
+          "has_mentions": false,
+          "subject": "Weekly Baking Schedule - Oct 7-13"
+        },
+        "timestamp": "2025-10-02T08:00:00",
+        "activity_id": "004",
+        "activity_type": "delivery",
+        "context": null
+      }
+    },
+    {
+      "source": "person_david_kim_at_sweethavenbakery_com",
+      "target": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "type": "requests_confirmation",
+      "attributes": {
+        "type": "requests_confirmation",
+        "weight": 1.0,
+        "metadata": {
+          "has_mentions": false,
+          "subject": "Weekly Baking Schedule - Oct 7-13"
+        },
+        "timestamp": "2025-10-02T08:00:00",
+        "activity_id": "004",
+        "activity_type": "delivery",
+        "context": null
+      }
+    },
+    {
+      "source": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "target": "person_david_kim_at_sweethavenbakery_com",
+      "type": "collaborates_with",
+      "attributes": {
+        "type": "collaborates_with",
+        "weight": 1.0,
+        "metadata": {
+          "has_mentions": true,
+          "subject": "Re: Weekly Baking Schedule - Oct 7-13"
+        },
+        "timestamp": "2025-10-02T10:30:00",
+        "activity_id": "005",
+        "activity_type": "meeting",
+        "context": null
+      }
+    },
+    {
+      "source": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "target": "person_mention_sarah",
+      "type": "delegates_to",
+      "attributes": {
+        "type": "delegates_to",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Re: Weekly Baking Schedule - Oct 7-13"
+        },
+        "timestamp": "2025-10-02T10:30:00",
+        "activity_id": "005",
+        "activity_type": "meeting",
+        "context": "@Sarah - are you available Sunday around 6 PM?"
+      }
+    },
+    {
+      "source": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "target": "person_rachel_green_at_thegrandhotel_com",
+      "type": "requests_confirmation",
+      "attributes": {
+        "type": "requests_confirmation",
+        "weight": 1.0,
+        "metadata": {
+          "has_mentions": true,
+          "subject": "Wedding Cake - Stevens/Martinez Wedding"
+        },
+        "timestamp": "2025-10-04T10:30:00",
+        "activity_id": "010",
+        "activity_type": "delivery",
+        "context": null
+      }
+    },
+    {
+      "source": "person_emily_rodriguez_at_sweethavenbakery_com",
+      "target": "person_mention_david",
+      "type": "delegates_to",
+      "attributes": {
+        "type": "delegates_to",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Wedding Cake - Stevens/Martinez Wedding"
+        },
+        "timestamp": "2025-10-04T10:30:00",
+        "activity_id": "010",
+        "activity_type": "delivery",
+        "context": "@David - this is the special order on our Oct 9 schedule."
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_lisa_wong_at_sugarsweet_com",
+      "type": "delegates_to",
+      "attributes": {
+        "type": "delegates_to",
+        "weight": 1.0,
+        "metadata": {
+          "has_mentions": true,
+          "subject": "Re: Sugar and Chocolate Order"
+        },
+        "timestamp": "2025-10-04T08:45:00",
+        "activity_id": "011",
+        "activity_type": "pickup",
+        "context": null
+      }
+    },
+    {
+      "source": "person_sarah_chen_at_sweethavenbakery_com",
+      "target": "person_mention_david",
+      "type": "delegates_to",
+      "attributes": {
+        "type": "delegates_to",
+        "weight": 1.0,
+        "metadata": {
+          "subject": "Re: Sugar and Chocolate Order"
+        },
+        "timestamp": "2025-10-04T08:45:00",
+        "activity_id": "011",
+        "activity_type": "pickup",
+        "context": "@David - if Lisa confirms Oct 11, can you coordinate pickup?"
+      }
+    }
+  ],
+  "count": 141
+}

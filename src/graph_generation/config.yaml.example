@@ -1,0 +1,81 @@
+# ============================================
+# CONFIGURATION FILE EXAMPLE
+# ============================================
+# Copy this file to config.yaml and configure your settings
+
+# ============================================
+# LLM SETTINGS
+# ============================================
+llm:
+  # API key will be read from environment variable OPENAI_API_KEY
+  # Set it with: export OPENAI_API_KEY="your-key-here"
+  api_key: "${OPENAI_API_KEY}"
+  
+  # Model selection
+  # For fast analysis: "gpt-4o", "gpt-4-turbo"
+  # For reasoning: "o1-preview", "o1-mini"
+  model: "o1-mini"
+  
+  # Temperature (0.0 = deterministic, 1.0 = creative)
+  temperature: 0.3
+  
+  # Max tokens for response
+  max_tokens: 4000
+  
+  # Enable caching to save costs
+  cache_enabled: true
+  cache_dir: "./cache"
+
+# ============================================
+# GRAPH SETTINGS
+# ============================================
+graphs:
+  # Which graph types to build
+  # Options: communication, task, workflow, timeline, procurement
+  enabled_types:
+    - communication
+    - task
+    - workflow
+  
+  # Filter settings
+  min_edge_weight: 0.5
+  include_completed_tasks: false
+
+# ============================================
+# FLOWCHART SETTINGS
+# ============================================
+flowchart:
+  # Output format: "mermaid", "html"
+  format: "html"
+  
+  # Maximum tasks to show in flowchart
+  max_tasks: 25
+  
+  # Include completed tasks in visualization
+  show_completed: false
+  
+  # Color scheme
+  colors:
+    high_priority: "#ff6b6b"
+    medium_priority: "#ffd93d"
+    low_priority: "#51cf66"
+    completed: "#a0a0a0"
+  
+  # Output directory
+  output_dir: "./output"
+
+# ============================================
+# DATA PATHS (Updated for MAILPAL structure)
+# ============================================
+data:
+  nodes_file: "../../data/processed/nodes.json"
+  edges_file: "../../data/processed/edges.json"
+
+# ============================================
+# LOGGING
+# ============================================
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "./pipeline.log"
+  console: true
+

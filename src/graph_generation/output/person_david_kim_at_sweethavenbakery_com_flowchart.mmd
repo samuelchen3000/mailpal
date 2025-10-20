@@ -1,0 +1,30 @@
+graph TD
+    START([David Kim's Tasks])
+
+    %% LLM-Generated Next Steps
+    llm_task_person_david_kim_at_sweethavenbakery_com_0["Verify and confirm the due dates for all tasks ...\n💡 Accurate due dates are esse..."]:::llm
+    llm_task_person_david_kim_at_sweethavenbakery_com_1["Delegate 'your task list' to the assigned perso...\n💡 Ensuring that delegated tas..."]:::llm
+    llm_task_person_david_kim_at_sweethavenbakery_com_2["Schedule a meeting with the bride to finalize t...\n💡 Timely finalization of the ..."]:::llm
+    llm_task_person_david_kim_at_sweethavenbakery_com_3["Proactively reach out to team members to identi...\n💡 Resolving conflicts early h..."]:::llm
+
+    %% Medium Priority
+    task_fe175ea6["if anyone has conflicts or concerns\nDue: 2025-10-05"]
+    task_59bfbfb6["your task list"]
+    task_c79f3df5["wedding cake design with bride by Oct 5\nDue: 2025-10-05"]
+    task_59147365["before weekend\nDue: 2025-10-05"]
+
+    %% Connections
+    START -.-> llm_task_person_david_kim_at_sweethavenbakery_com_0
+    START -.-> llm_task_person_david_kim_at_sweethavenbakery_com_1
+    START -.-> llm_task_person_david_kim_at_sweethavenbakery_com_2
+    START -.-> llm_task_person_david_kim_at_sweethavenbakery_com_3
+    START --> task_fe175ea6
+    START --> task_59bfbfb6
+    START --> task_c79f3df5
+    START --> task_59147365
+
+    %% Styling
+    classDef high fill:#ff6b6b,stroke:#333,stroke-width:2px
+    classDef low fill:#51cf66,stroke:#333,stroke-width:2px
+    classDef completed fill:#a0a0a0,stroke:#333,stroke-width:1px
+    classDef llm fill:#9775fa,stroke:#5f3dc4,stroke-width:3px,color:#fff

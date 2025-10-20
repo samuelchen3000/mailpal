@@ -1,0 +1,24 @@
+graph TD
+    START([Lisa Wong's Tasks])
+
+    %% LLM-Generated Next Steps
+    llm_task_person_lisa_wong_at_sugarsweet_com_0["Set a due date for 'be ready when you arrive'\n💡 Establishing a deadline wil..."]:::llm
+    llm_task_person_lisa_wong_at_sugarsweet_com_1["Communicate expectations to person_invoice rega...\n💡 Clear communication ensures..."]:::llm
+    llm_task_person_lisa_wong_at_sugarsweet_com_2["Monitor progress and provide support if needed\n💡 Regular check-ins can help ..."]:::llm
+    llm_task_person_lisa_wong_at_sugarsweet_com_3["Review and update task priority if necessary\n💡 Periodic review can help ad..."]:::llm
+
+    %% Medium Priority
+    task_d19aa101["be ready when you arrive"]
+
+    %% Connections
+    START -.-> llm_task_person_lisa_wong_at_sugarsweet_com_0
+    START -.-> llm_task_person_lisa_wong_at_sugarsweet_com_1
+    START -.-> llm_task_person_lisa_wong_at_sugarsweet_com_2
+    START -.-> llm_task_person_lisa_wong_at_sugarsweet_com_3
+    START --> task_d19aa101
+
+    %% Styling
+    classDef high fill:#ff6b6b,stroke:#333,stroke-width:2px
+    classDef low fill:#51cf66,stroke:#333,stroke-width:2px
+    classDef completed fill:#a0a0a0,stroke:#333,stroke-width:1px
+    classDef llm fill:#9775fa,stroke:#5f3dc4,stroke-width:3px,color:#fff

@@ -1,0 +1,1881 @@
+{
+  "nodes": [
+    {
+      "id": "person_sarah.chen_at_sweethavenbakery.com",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "sarah.chen@sweethavenbakery.com",
+        "email": "sarah.chen@sweethavenbakery.com",
+        "name": "Sarah Chen",
+        "role": "sender",
+        "organization": null,
+        "mentions_count": 0,
+        "metadata": {
+          "extracted_from": "email_header"
+        }
+      }
+    },
+    {
+      "id": "person_mark.johnson_at_flourmill.com",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "mark.johnson@flourmill.com",
+        "email": "mark.johnson@flourmill.com",
+        "name": "Mark Johnson",
+        "role": "recipient",
+        "organization": null,
+        "mentions_count": 0,
+        "metadata": {
+          "extracted_from": "email_header"
+        }
+      }
+    },
+    {
+      "id": "person_mark",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "Mark",
+        "email": null,
+        "name": "Mark",
+        "role": null,
+        "organization": null,
+        "mentions_count": 2,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "001",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_flour_-_300",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "flour\n- 300",
+        "email": null,
+        "name": "Flour - 300",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "001",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_flour_-_200",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "flour\n- 200",
+        "email": null,
+        "name": "Flour - 200",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "001",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_sarah_chen",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "Sarah Chen",
+        "email": null,
+        "name": "Sarah Chen",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "001",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_head_baker",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "Head Baker",
+        "email": null,
+        "name": "Head Baker",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "001",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_sweet_haven",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "Sweet Haven",
+        "email": null,
+        "name": "Sweet Haven",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "001",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_sarah",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "Sarah",
+        "email": null,
+        "name": "Sarah",
+        "role": null,
+        "organization": null,
+        "mentions_count": 11,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "002",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_mark_johnson",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "Mark Johnson",
+        "email": null,
+        "name": "Mark Johnson",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "002",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_david.kim_at_sweethavenbakery.com",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "david.kim@sweethavenbakery.com",
+        "email": "david.kim@sweethavenbakery.com",
+        "name": "David Kim",
+        "role": "cc_recipient",
+        "organization": null,
+        "mentions_count": 0,
+        "metadata": {
+          "extracted_from": "email_header"
+        }
+      }
+    },
+    {
+      "id": "person_david",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "@David",
+        "email": null,
+        "name": "David",
+        "role": null,
+        "organization": null,
+        "mentions_count": 6,
+        "metadata": {
+          "extracted_from": "mention",
+          "mention_handle": "David"
+        }
+      }
+    },
+    {
+      "id": "person_emily.rodriguez_at_sweethavenbakery.com",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "emily.rodriguez@sweethavenbakery.com",
+        "email": "emily.rodriguez@sweethavenbakery.com",
+        "name": "Emily Rodriguez",
+        "role": "recipient",
+        "organization": null,
+        "mentions_count": 0,
+        "metadata": {
+          "extracted_from": "email_header"
+        }
+      }
+    },
+    {
+      "id": "person_am_-_david",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "AM - David",
+        "email": null,
+        "name": "Am - David",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "004",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_romano",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "Romano",
+        "email": null,
+        "name": "Romano",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "004",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_david_kim_operations",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "David Kim\nOperations",
+        "email": null,
+        "name": "David Kim Operations",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "004",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_schedule",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "Schedule",
+        "email": null,
+        "name": "Schedule",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "005",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_lisa.wong_at_sugarsweet.com",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "lisa.wong@sugarsweet.com",
+        "email": "lisa.wong@sugarsweet.com",
+        "name": "Lisa Wong",
+        "role": "recipient",
+        "organization": null,
+        "mentions_count": 0,
+        "metadata": {
+          "extracted_from": "email_header"
+        }
+      }
+    },
+    {
+      "id": "person_lisa",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "Lisa",
+        "email": null,
+        "name": "Lisa",
+        "role": null,
+        "organization": null,
+        "mentions_count": 3,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "006",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_lisa_wong",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "Lisa Wong",
+        "email": null,
+        "name": "Lisa Wong",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "007",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_alex_thompson",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "Alex Thompson",
+        "email": null,
+        "name": "Alex Thompson",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "008",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_flour_mill",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "Flour Mill",
+        "email": null,
+        "name": "Flour Mill",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "009",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_rachel.green_at_thegrandhotel.com",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "rachel.green@thegrandhotel.com",
+        "email": "rachel.green@thegrandhotel.com",
+        "name": "Rachel Green",
+        "role": "recipient",
+        "organization": null,
+        "mentions_count": 0,
+        "metadata": {
+          "extracted_from": "email_header"
+        }
+      }
+    },
+    {
+      "id": "person_stevens",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "Stevens",
+        "email": null,
+        "name": "Stevens",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "010",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_james",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "James",
+        "email": null,
+        "name": "James",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "012",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "person_rachel_green_events",
+      "type": "person",
+      "attributes": {
+        "type": "person",
+        "label": "Rachel Green\nEvents",
+        "email": null,
+        "name": "Rachel Green Events",
+        "role": null,
+        "organization": null,
+        "mentions_count": 1,
+        "metadata": {
+          "extracted_from": "body_ner",
+          "message_id": "012",
+          "confidence": 1.0
+        }
+      }
+    },
+    {
+      "id": "task_2fba4bab",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "place a large order",
+        "description": "place a large order",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": "2025-10-10T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "001",
+          "extracted_at": "2025-10-17T20:53:52.102678",
+          "deadline_text": "by October 10th"
+        }
+      }
+    },
+    {
+      "id": "task_66dc5de4",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "please confirm availability for:",
+        "description": "please confirm availability for:",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": "2025-10-10T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "001",
+          "extracted_at": "2025-10-17T20:53:52.102704",
+          "deadline_text": "by October 10th"
+        }
+      }
+    },
+    {
+      "id": "task_4862bfa5",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "pricing and if you can accommodate this volume",
+        "description": "pricing and if you can accommodate this volume",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": "2025-10-10T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "001",
+          "extracted_at": "2025-10-17T20:53:52.102711",
+          "deadline_text": "by October 10th"
+        }
+      }
+    },
+    {
+      "id": "task_242d4535",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "We're gearing up for our holiday season and need t...",
+        "description": "We're gearing up for our holiday season and need to place a large order.",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "001",
+          "extracted_at": "2025-10-17T20:53:52.119117"
+        }
+      }
+    },
+    {
+      "id": "task_50418eea",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "Can you please confirm availability for:\n- 500 lbs...",
+        "description": "Can you please confirm availability for:\n- 500 lbs all-purpose flour\n- 300 lbs bread flour\n- 200 lbs whole wheat flour\n\nWe'll need delivery by October 10th at the latest.",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "001",
+          "extracted_at": "2025-10-17T20:53:52.119135"
+        }
+      }
+    },
+    {
+      "id": "task_806c359b",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "and I'll get the paperwork started",
+        "description": "and I'll get the paperwork started",
+        "assignee": null,
+        "assigner": "person_mark.johnson_at_flourmill.com",
+        "due_date": "2025-10-08T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "002",
+          "extracted_at": "2025-10-17T20:53:52.120165",
+          "deadline_text": "by October 8th"
+        }
+      }
+    },
+    {
+      "id": "task_ffc3fcf2",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "hear from you",
+        "description": "hear from you",
+        "assignee": "person_good",
+        "assigner": "person_mark.johnson_at_flourmill.com",
+        "due_date": "2025-10-08T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "002",
+          "extracted_at": "2025-10-17T20:53:52.120174",
+          "deadline_text": "by October 8th"
+        }
+      }
+    },
+    {
+      "id": "task_0b1d4992",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "definitely handle that order",
+        "description": "definitely handle that order",
+        "assignee": "person_we",
+        "assigner": "person_mark.johnson_at_flourmill.com",
+        "due_date": "2025-10-08T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "002",
+          "extracted_at": "2025-10-17T20:53:52.120179",
+          "deadline_text": "by October 8th"
+        }
+      }
+    },
+    {
+      "id": "task_9ba8acfe",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "process this invoice when it comes through",
+        "description": "process this invoice when it comes through",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "003",
+          "extracted_at": "2025-10-17T20:53:52.137952"
+        }
+      }
+    },
+    {
+      "id": "task_3d492e1e",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "proceed with the order",
+        "description": "proceed with the order",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "003",
+          "extracted_at": "2025-10-17T20:53:52.137975"
+        }
+      }
+    },
+    {
+      "id": "task_ebdb37fd",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "our main warehouse at 123 Baker Street",
+        "description": "our main warehouse at 123 Baker Street",
+        "assignee": "person_deliver",
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "003",
+          "extracted_at": "2025-10-17T20:53:52.137981"
+        }
+      }
+    },
+    {
+      "id": "task_d0e55c58",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "can you process this invoice when it comes through",
+        "description": "can you process this invoice when it comes through",
+        "assignee": "person_david",
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "003",
+          "extracted_at": "2025-10-17T20:53:52.137987"
+        }
+      }
+    },
+    {
+      "id": "task_150c2786",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "@David - can you process this invoice when it come...",
+        "description": "@David - can you process this invoice when it comes through?",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "003",
+          "extracted_at": "2025-10-17T20:53:52.146666"
+        }
+      }
+    },
+    {
+      "id": "task_59147365",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "before weekend",
+        "description": "before weekend",
+        "assignee": null,
+        "assigner": "person_david.kim_at_sweethavenbakery.com",
+        "due_date": "2025-10-05T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "004",
+          "extracted_at": "2025-10-17T20:53:52.148400",
+          "deadline_text": "by Oct 5"
+        }
+      }
+    },
+    {
+      "id": "task_c79f3df5",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "wedding cake design with bride by Oct 5",
+        "description": "wedding cake design with bride by Oct 5",
+        "assignee": null,
+        "assigner": "person_david.kim_at_sweethavenbakery.com",
+        "due_date": "2025-10-05T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "004",
+          "extracted_at": "2025-10-17T20:53:52.148409",
+          "deadline_text": "by Oct 5"
+        }
+      }
+    },
+    {
+      "id": "task_fe175ea6",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "if anyone has conflicts or concerns",
+        "description": "if anyone has conflicts or concerns",
+        "assignee": null,
+        "assigner": "person_david.kim_at_sweethavenbakery.com",
+        "due_date": "2025-10-05T00:00:00",
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "004",
+          "extracted_at": "2025-10-17T20:53:52.148414",
+          "deadline_text": "by Oct 5"
+        }
+      }
+    },
+    {
+      "id": "task_cb4f59e8",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "are you available Sunday around 6 PM",
+        "description": "are you available Sunday around 6 PM",
+        "assignee": "person_sarah",
+        "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "005",
+          "extracted_at": "2025-10-17T20:53:52.182735"
+        }
+      }
+    },
+    {
+      "id": "task_6693b0f0",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "stock up for the holiday season",
+        "description": "stock up for the holiday season",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "006",
+          "extracted_at": "2025-10-17T20:53:52.197618"
+        }
+      }
+    },
+    {
+      "id": "task_6529798d",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "quote us on:",
+        "description": "quote us on:",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "006",
+          "extracted_at": "2025-10-17T20:53:52.197633"
+        }
+      }
+    },
+    {
+      "id": "task_e6cc75e0",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "Hi Lisa,\n\nWe need to stock up for the holiday seas...",
+        "description": "Hi Lisa,\n\nWe need to stock up for the holiday season.",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "006",
+          "extracted_at": "2025-10-17T20:53:52.212426"
+        }
+      }
+    },
+    {
+      "id": "task_988b61d1",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "Can you quote us on:\n\n- 100 lbs granulated sugar\n-...",
+        "description": "Can you quote us on:\n\n- 100 lbs granulated sugar\n- 50 lbs brown sugar\n- 30 lbs powdered sugar\n- 20 lbs dark chocolate chips\n- 15 lbs milk chocolate chips\n- 10 lbs cocoa powder\n\nWhat's your lead time on this?",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "006",
+          "extracted_at": "2025-10-17T20:53:52.212451"
+        }
+      }
+    },
+    {
+      "id": "task_04890f9d",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "inventory tomorrow and confirm",
+        "description": "inventory tomorrow and confirm",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "008",
+          "extracted_at": "2025-10-17T20:53:52.235298"
+        }
+      }
+    },
+    {
+      "id": "task_cf7d9e4c",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "add \"check decorating supplies inventory\" to my to...",
+        "description": "add \"check decorating supplies inventory\" to my todo list",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "008",
+          "extracted_at": "2025-10-17T20:53:52.235322"
+        }
+      }
+    },
+    {
+      "id": "task_491a2aca",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "interview two candidates:",
+        "description": "interview two candidates:",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "008",
+          "extracted_at": "2025-10-17T20:53:52.235328"
+        }
+      }
+    },
+    {
+      "id": "task_895c06a0",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "you add \"check decorating supplies inventory\" to m...",
+        "description": "you add \"check decorating supplies inventory\" to my todo list",
+        "assignee": "person_david",
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "008",
+          "extracted_at": "2025-10-17T20:53:52.235333"
+        }
+      }
+    },
+    {
+      "id": "task_afc67dd6",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "@David can you add \"check decorating supplies inve...",
+        "description": "@David can you add \"check decorating supplies inventory\" to my todo list?",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "008",
+          "extracted_at": "2025-10-17T20:53:52.253234"
+        }
+      }
+    },
+    {
+      "id": "task_8b2a2155",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "I think we should interview two candidates:\n- Jenn...",
+        "description": "I think we should interview two candidates:\n- Jennifer Martinez (5 years experience)\n- Alex Thompson (culinary school graduate, 2 years experience)",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "008",
+          "extracted_at": "2025-10-17T20:53:52.253255"
+        }
+      }
+    },
+    {
+      "id": "task_59bfbfb6",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "your task list",
+        "description": "your task list",
+        "assignee": "person_added",
+        "assigner": "person_david.kim_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "009",
+          "extracted_at": "2025-10-17T20:53:52.253466"
+        }
+      }
+    },
+    {
+      "id": "task_992f990a",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "have her call me at 555-0123",
+        "description": "have her call me at 555-0123",
+        "assignee": null,
+        "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "010",
+          "extracted_at": "2025-10-17T20:53:52.271143"
+        }
+      }
+    },
+    {
+      "id": "task_873d626d",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "this is the special order on our Oct 9 schedule",
+        "description": "this is the special order on our Oct 9 schedule",
+        "assignee": "person_david",
+        "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "010",
+          "extracted_at": "2025-10-17T20:53:52.271153"
+        }
+      }
+    },
+    {
+      "id": "task_b56b84cf",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "Can you have her call me at 555-0123?",
+        "description": "Can you have her call me at 555-0123?",
+        "assignee": null,
+        "assigner": "person_emily.rodriguez_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "010",
+          "extracted_at": "2025-10-17T20:53:52.295513"
+        }
+      }
+    },
+    {
+      "id": "task_916e0be7",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "do October 11th instead",
+        "description": "do October 11th instead",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "011",
+          "extracted_at": "2025-10-17T20:53:52.295629"
+        }
+      }
+    },
+    {
+      "id": "task_2222ba08",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "coordinate pickup",
+        "description": "coordinate pickup",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "pattern_match",
+          "message_id": "011",
+          "extracted_at": "2025-10-17T20:53:52.295637"
+        }
+      }
+    },
+    {
+      "id": "task_ef4bb152",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "if Lisa confirms Oct 11, can you coordinate pickup",
+        "description": "if Lisa confirms Oct 11, can you coordinate pickup",
+        "assignee": "person_david",
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "011",
+          "extracted_at": "2025-10-17T20:53:52.295642"
+        }
+      }
+    },
+    {
+      "id": "task_ac040f4e",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "Can you do October 11th instead?",
+        "description": "Can you do October 11th instead?",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "011",
+          "extracted_at": "2025-10-17T20:53:52.304746"
+        }
+      }
+    },
+    {
+      "id": "task_8b0b12e1",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "@David - if Lisa confirms Oct 11, can you coordina...",
+        "description": "@David - if Lisa confirms Oct 11, can you coordinate pickup?",
+        "assignee": null,
+        "assigner": "person_sarah.chen_at_sweethavenbakery.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "011",
+          "extracted_at": "2025-10-17T20:53:52.304756"
+        }
+      }
+    },
+    {
+      "id": "task_805e90e9",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "meet you there",
+        "description": "meet you there",
+        "assignee": "person_james",
+        "assigner": "person_rachel.green_at_thegrandhotel.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "012",
+          "extracted_at": "2025-10-17T20:53:52.304929"
+        }
+      }
+    },
+    {
+      "id": "task_3a2ac486",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "see this come together",
+        "description": "see this come together",
+        "assignee": "person_excited",
+        "assigner": "person_rachel.green_at_thegrandhotel.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "012",
+          "extracted_at": "2025-10-17T20:53:52.304937"
+        }
+      }
+    },
+    {
+      "id": "task_07a7e0d5",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "Our event coordinator James will meet you there.",
+        "description": "Our event coordinator James will meet you there.",
+        "assignee": null,
+        "assigner": "person_rachel.green_at_thegrandhotel.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "012",
+          "extracted_at": "2025-10-17T20:53:52.322546"
+        }
+      }
+    },
+    {
+      "id": "task_28a50a0d",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "Fresh flowers will be white roses and eucalyptus -...",
+        "description": "Fresh flowers will be white roses and eucalyptus - I'll have them ready for you to arrange when you arrive.",
+        "assignee": null,
+        "assigner": "person_rachel.green_at_thegrandhotel.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "nlp_extraction",
+          "message_id": "012",
+          "extracted_at": "2025-10-17T20:53:52.322569"
+        }
+      }
+    },
+    {
+      "id": "task_d19aa101",
+      "type": "task",
+      "attributes": {
+        "type": "task",
+        "label": "be ready when you arrive",
+        "description": "be ready when you arrive",
+        "assignee": "person_invoice",
+        "assigner": "person_lisa.wong_at_sugarsweet.com",
+        "due_date": null,
+        "priority": "medium",
+        "status": "open",
+        "depends_on": [],
+        "metadata": {
+          "source": "assignment_pattern",
+          "message_id": "013",
+          "extracted_at": "2025-10-17T20:53:52.322701"
+        }
+      }
+    },
+    {
+      "id": "approval_e88a49bc",
+      "type": "approval_request",
+      "attributes": {
+        "type": "approval_request",
+        "label": "Approval: Financial",
+        "request_type": "financial",
+        "requester": "person_sarah.chen_at_sweethavenbakery.com",
+        "approver": "person_mark.johnson_at_flourmill.com",
+        "approval_code": "SHB-2025-087",
+        "status": "requested",
+        "amount": null,
+        "description": "Re: Urgent: Flour Order for Holiday Rush Perfect! October 8th works great. @David - can you process this invoice when it comes through? Approval code: SHB-2025-087 Mark - please proceed with the order. Deliver to our main warehouse at 123 Baker Street.",
+        "requested_date": "2025-10-01T15:45:00",
+        "approved_date": null,
+        "metadata": {
+          "message_id": "003",
+          "extracted_from": "email",
+          "subject": "Re: Urgent: Flour Order for Holiday Rush"
+        }
+      }
+    },
+    {
+      "id": "approval_d2490f04",
+      "type": "approval_request",
+      "attributes": {
+        "type": "approval_request",
+        "label": "Approval: General",
+        "request_type": "general",
+        "requester": "person_rachel.green_at_thegrandhotel.com",
+        "approver": "person_emily.rodriguez_at_sweethavenbakery.com",
+        "approval_code": null,
+        "status": "approved",
+        "amount": null,
+        "description": "Re: Wedding Cake - Stevens/Martinez Wedding Hi Emily, All confirmed! The bride approved the gold leaf design this morning - she's thrilled with your sketches. Delivery at 2 PM on Oct 12 works perfectly. We'll have the cake table set up in the east corner of the ballroom. Our event coordinator James ",
+        "requested_date": "2025-10-04T15:20:00",
+        "approved_date": null,
+        "metadata": {
+          "message_id": "012",
+          "extracted_from": "email",
+          "subject": "Re: Wedding Cake - Stevens/Martinez Wedding"
+        }
+      }
+    },
+    {
+      "id": "po_dc5c7986",
+      "type": "purchase_order",
+      "attributes": {
+        "type": "purchase_order",
+        "label": "Purchase Order PO-202510-5c7986",
+        "po_number": "PO-202510-5c7986",
+        "buyer": "person_sarah.chen_at_sweethavenbakery.com",
+        "vendor": "vendor_mark.johnson_at_flourmill.com",
+        "amount": 0.0,
+        "items": [
+          "500 lbs all-purpose flour",
+          "300 lbs bread flour",
+          "200 lbs whole wheat flour"
+        ],
+        "status": "requested",
+        "created_date": "2025-10-01T09:15:00",
+        "delivery_date": null,
+        "metadata": {
+          "message_id": "001",
+          "extracted_from": "email",
+          "all_amounts": []
+        }
+      }
+    },
+    {
+      "id": "po_93dd4de5",
+      "type": "purchase_order",
+      "attributes": {
+        "type": "purchase_order",
+        "label": "Purchase Order PO-202510-dd4de5",
+        "po_number": "PO-202510-dd4de5",
+        "buyer": "person_mark.johnson_at_flourmill.com",
+        "vendor": "vendor_unknown",
+        "amount": 930.0,
+        "items": [
+          "All-purpose flour: $0.85/lb = $425",
+          "Bread flour: $0.95/lb = $285",
+          "Whole wheat: $1.10/lb = $220"
+        ],
+        "status": "requested",
+        "created_date": "2025-10-01T14:30:00",
+        "delivery_date": null,
+        "metadata": {
+          "message_id": "002",
+          "extracted_from": "email",
+          "all_amounts": [
+            0.85,
+            425.0,
+            0.95,
+            285.0,
+            1.1,
+            220.0,
+            930.0,
+            930.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "po_e88a49bc",
+      "type": "purchase_order",
+      "attributes": {
+        "type": "purchase_order",
+        "label": "Purchase Order PO-202510-8a49bc",
+        "po_number": "PO-202510-8a49bc",
+        "buyer": "person_sarah.chen_at_sweethavenbakery.com",
+        "vendor": "vendor_mark.johnson_at_flourmill.com",
+        "amount": 0.0,
+        "items": [
+          "can you process this invoice when it comes through? Approval code: SHB-2025-087",
+          "please proceed with the order. Deliver to our main warehouse at 123 Baker Street."
+        ],
+        "status": "requested",
+        "created_date": "2025-10-01T15:45:00",
+        "delivery_date": null,
+        "metadata": {
+          "message_id": "003",
+          "extracted_from": "email",
+          "all_amounts": []
+        }
+      }
+    },
+    {
+      "id": "po_11364907",
+      "type": "purchase_order",
+      "attributes": {
+        "type": "purchase_order",
+        "label": "Purchase Order PO-202510-364907",
+        "po_number": "PO-202510-364907",
+        "buyer": "person_david.kim_at_sweethavenbakery.com",
+        "vendor": "vendor_unknown",
+        "amount": 0.0,
+        "items": [
+          "Oct 7-13",
+          "200 sourdough loaves (Emily lead)",
+          "150 croissants (Sarah supervising)",
+          "100 baguettes (prep for Tuesday delivery)",
+          "Flour delivery arriving 8 AM - David coordinating",
+          "300 dinner rolls for Romano's Restaurant",
+          "80 cinnamon rolls",
+          "250 sourdough loaves",
+          "120 focaccia",
+          "Special order: 50 custom cakes (wedding) - need all hands",
+          "180 sourdough loaves",
+          "200 croissants",
+          "Inventory check before weekend",
+          "300 sourdough loaves (big demand day)",
+          "250 croissants",
+          "150 baguettes",
+          "Emily: Confirm wedding cake design with bride by Oct 5",
+          "Sarah: Review new assistant baker applications by Oct 4",
+          "David: Update supplier payment system before flour delivery"
+        ],
+        "status": "pending",
+        "created_date": "2025-10-02T08:00:00",
+        "delivery_date": null,
+        "metadata": {
+          "message_id": "004",
+          "extracted_from": "email",
+          "all_amounts": []
+        }
+      }
+    },
+    {
+      "id": "po_568628e0",
+      "type": "purchase_order",
+      "attributes": {
+        "type": "purchase_order",
+        "label": "Purchase Order PO-202510-8628e0",
+        "po_number": "PO-202510-8628e0",
+        "buyer": "person_sarah.chen_at_sweethavenbakery.com",
+        "vendor": "vendor_lisa.wong_at_sugarsweet.com",
+        "amount": 0.0,
+        "items": [
+          "100 lbs granulated sugar",
+          "50 lbs brown sugar",
+          "30 lbs powdered sugar",
+          "20 lbs dark chocolate chips",
+          "15 lbs milk chocolate chips",
+          "10 lbs cocoa powder",
+          "October."
+        ],
+        "status": "requested",
+        "created_date": "2025-10-03T11:20:00",
+        "delivery_date": null,
+        "metadata": {
+          "message_id": "006",
+          "extracted_from": "email",
+          "all_amounts": []
+        }
+      }
+    },
+    {
+      "id": "po_9e94b15e",
+      "type": "purchase_order",
+      "attributes": {
+        "type": "purchase_order",
+        "label": "Purchase Order PO-202510-94b15e",
+        "po_number": "PO-202510-94b15e",
+        "buyer": "person_lisa.wong_at_sugarsweet.com",
+        "vendor": "vendor_unknown",
+        "amount": 438.0,
+        "items": [
+          "Granulated (100 lbs): $65",
+          "Brown (50 lbs): $45",
+          "Powdered (30 lbs): $38",
+          "Dark choc chips (20 lbs): $120",
+          "Milk choc chips (15 lbs): $95",
+          "Cocoa powder (10 lbs): $75"
+        ],
+        "status": "requested",
+        "created_date": "2025-10-03T16:45:00",
+        "delivery_date": null,
+        "metadata": {
+          "message_id": "007",
+          "extracted_from": "email",
+          "all_amounts": [
+            65.0,
+            45.0,
+            38.0,
+            120.0,
+            95.0,
+            75.0,
+            438.0,
+            438.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "po_dc5e819e",
+      "type": "purchase_order",
+      "attributes": {
+        "type": "purchase_order",
+        "label": "Purchase Order PO-202510-5e819e",
+        "po_number": "PO-202510-5e819e",
+        "buyer": "person_david.kim_at_sweethavenbakery.com",
+        "vendor": "vendor_unknown",
+        "amount": 0.0,
+        "items": [
+          "Oct 7-13",
+          "I checked with our supplier, we have enough fondant but we're low on piping bags and tips. I'll order more today for Wednesday delivery.",
+          "Mark from Flour Mill just confirmed our delivery is locked in for Tuesday Oct 8 at 8 AM sharp. I'll be there to receive it."
+        ],
+        "status": "confirmed",
+        "created_date": "2025-10-03T14:00:00",
+        "delivery_date": null,
+        "metadata": {
+          "message_id": "009",
+          "extracted_from": "email",
+          "all_amounts": []
+        }
+      }
+    },
+    {
+      "id": "po_ea20a043",
+      "type": "purchase_order",
+      "attributes": {
+        "type": "purchase_order",
+        "label": "Purchase Order PO-202510-20a043",
+        "po_number": "PO-202510-20a043",
+        "buyer": "person_emily.rodriguez_at_sweethavenbakery.com",
+        "vendor": "vendor_rachel.green_at_thegrandhotel.com",
+        "amount": 0.0,
+        "items": [
+          "Stevens/Martinez Wedding",
+          "3-tier cake, serves 150",
+          "Flavors: Vanilla/raspberry (tier 1), Chocolate/ganache (tier 2), Lemon/blueberry (tier 3)",
+          "Ivory fondant with gold leaf accents",
+          "Fresh flower decorations (you're providing flowers)",
+          "Delivery: Oct 12 at 2 PM to Grand Hotel ballroom",
+          "0123?",
+          "this is the special order on our Oct 9 schedule. Marking it high priority."
+        ],
+        "status": "confirmed",
+        "created_date": "2025-10-04T10:30:00",
+        "delivery_date": null,
+        "metadata": {
+          "message_id": "010",
+          "extracted_from": "email",
+          "all_amounts": []
+        }
+      }
+    },
+    {
+      "id": "po_84eb13cf",
+      "type": "purchase_order",
+      "attributes": {
+        "type": "purchase_order",
+        "label": "Purchase Order PO-202510-eb13cf",
+        "po_number": "PO-202510-eb13cf",
+        "buyer": "person_sarah.chen_at_sweethavenbakery.com",
+        "vendor": "vendor_lisa.wong_at_sugarsweet.com",
+        "amount": 0.0,
+        "items": [
+          "if Lisa confirms Oct 11, can you coordinate pickup?"
+        ],
+        "status": "requested",
+        "created_date": "2025-10-04T08:45:00",
+        "delivery_date": null,
+        "metadata": {
+          "message_id": "011",
+          "extracted_from": "email",
+          "all_amounts": []
+        }
+      }
+    },
+    {
+      "id": "po_441954d2",
+      "type": "purchase_order",
+      "attributes": {
+        "type": "purchase_order",
+        "label": "Purchase Order PO-202510-1954d2",
+        "po_number": "PO-202510-1954d2",
+        "buyer": "person_lisa.wong_at_sugarsweet.com",
+        "vendor": "vendor_unknown",
+        "amount": 0.0,
+        "items": [
+          "that actually helps me out.",
+          "4 PM at our warehouse: 456 Supply Drive."
+        ],
+        "status": "requested",
+        "created_date": "2025-10-04T17:00:00",
+        "delivery_date": null,
+        "metadata": {
+          "message_id": "013",
+          "extracted_from": "email",
+          "all_amounts": []
+        }
+      }
+    },
+    {
+      "id": "event_f3ccfaef",
+      "type": "delivery",
+      "attributes": {
+        "type": "delivery",
+        "label": "Urgent: Flour Order for Holiday Rush",
+        "delivery_id": "event_f3ccfaef",
+        "origin": "Unknown",
+        "destination": "Unknown",
+        "scheduled_date": "2025-10-01T09:15:00",
+        "actual_date": null,
+        "status": "scheduled",
+        "carrier": null,
+        "metadata": {
+          "message_id": "001",
+          "extracted_from": "email"
+        }
+      }
+    },
+    {
+      "id": "event_ef85ae51",
+      "type": "delivery",
+      "attributes": {
+        "type": "delivery",
+        "label": "Re: Urgent: Flour Order for Holiday Rush",
+        "delivery_id": "event_ef85ae51",
+        "origin": "Unknown",
+        "destination": "Unknown",
+        "scheduled_date": "2025-10-01T14:30:00",
+        "actual_date": null,
+        "status": "scheduled",
+        "carrier": null,
+        "metadata": {
+          "message_id": "002",
+          "extracted_from": "email"
+        }
+      }
+    },
+    {
+      "id": "event_a4e7ad7f",
+      "type": "delivery",
+      "attributes": {
+        "type": "delivery",
+        "label": "Re: Urgent: Flour Order for Holiday Rush",
+        "delivery_id": "event_a4e7ad7f",
+        "origin": "Unknown",
+        "destination": "Unknown",
+        "scheduled_date": "2025-10-01T15:45:00",
+        "actual_date": null,
+        "status": "scheduled",
+        "carrier": null,
+        "metadata": {
+          "message_id": "003",
+          "extracted_from": "email"
+        }
+      }
+    },
+    {
+      "id": "event_27185827",
+      "type": "delivery",
+      "attributes": {
+        "type": "delivery",
+        "label": "Weekly Baking Schedule - Oct 7-13",
+        "delivery_id": "event_27185827",
+        "origin": "Unknown",
+        "destination": "Unknown",
+        "scheduled_date": "2025-10-02T08:00:00",
+        "actual_date": null,
+        "status": "scheduled",
+        "carrier": null,
+        "metadata": {
+          "message_id": "004",
+          "extracted_from": "email"
+        }
+      }
+    },
+    {
+      "id": "event_8c7fb607",
+      "type": "event",
+      "attributes": {
+        "type": "event",
+        "label": "Re: Weekly Baking Schedule - Oct 7-13",
+        "name": "Re: Weekly Baking Schedule - Oct 7-13",
+        "date": null,
+        "location": null,
+        "participants": [
+          "person_david.kim_at_sweethavenbakery.com"
+        ],
+        "duration": null,
+        "status": "scheduled",
+        "metadata": {
+          "message_id": "005",
+          "event_type": "general",
+          "extracted_from": "email"
+        }
+      }
+    },
+    {
+      "id": "event_2307e221",
+      "type": "delivery",
+      "attributes": {
+        "type": "delivery",
+        "label": "Sugar and Chocolate Order",
+        "delivery_id": "event_2307e221",
+        "origin": "Unknown",
+        "destination": "Unknown",
+        "scheduled_date": "2025-10-03T11:20:00",
+        "actual_date": null,
+        "status": "scheduled",
+        "carrier": null,
+        "metadata": {
+          "message_id": "006",
+          "extracted_from": "email"
+        }
+      }
+    },
+    {
+      "id": "event_59ed7189",
+      "type": "delivery",
+      "attributes": {
+        "type": "delivery",
+        "label": "Re: Sugar and Chocolate Order",
+        "delivery_id": "event_59ed7189",
+        "origin": "Unknown",
+        "destination": "Unknown",
+        "scheduled_date": "2025-10-03T16:45:00",
+        "actual_date": null,
+        "status": "scheduled",
+        "carrier": null,
+        "metadata": {
+          "message_id": "007",
+          "extracted_from": "email"
+        }
+      }
+    },
+    {
+      "id": "event_95028f9f",
+      "type": "event",
+      "attributes": {
+        "type": "event",
+        "label": "check decorating supplies inventory",
+        "name": "check decorating supplies inventory",
+        "date": null,
+        "location": null,
+        "participants": [
+          "person_emily.rodriguez_at_sweethavenbakery.com",
+          "person_david.kim_at_sweethavenbakery.com"
+        ],
+        "duration": null,
+        "status": "scheduled",
+        "metadata": {
+          "message_id": "008",
+          "event_type": "interview",
+          "extracted_from": "email"
+        }
+      }
+    },
+    {
+      "id": "event_5dfe6d8a",
+      "type": "delivery",
+      "attributes": {
+        "type": "delivery",
+        "label": "Re: Weekly Baking Schedule - Oct 7-13",
+        "delivery_id": "event_5dfe6d8a",
+        "origin": "Flour Mill just confirmed our delivery is locked in for Tuesday Oct 8 at 8 AM sharp",
+        "destination": "Unknown",
+        "scheduled_date": "2025-10-03T14:00:00",
+        "actual_date": null,
+        "status": "scheduled",
+        "carrier": null,
+        "metadata": {
+          "message_id": "009",
+          "extracted_from": "email"
+        }
+      }
+    },
+    {
+      "id": "event_0337b0cb",
+      "type": "delivery",
+      "attributes": {
+        "type": "delivery",
+        "label": "Wedding Cake - Stevens/Martinez Wedding",
+        "delivery_id": "event_0337b0cb",
+        "origin": "Unknown",
+        "destination": "Unknown",
+        "scheduled_date": "2025-10-04T10:30:00",
+        "actual_date": null,
+        "status": "scheduled",
+        "carrier": null,
+        "metadata": {
+          "message_id": "010",
+          "extracted_from": "email"
+        }
+      }
+    },
+    {
+      "id": "event_aa4a87ec",
+      "type": "event",
+      "attributes": {
+        "type": "event",
+        "label": "Re: Sugar and Chocolate Order",
+        "name": "Re: Sugar and Chocolate Order",
+        "date": null,
+        "location": null,
+        "participants": [
+          "person_lisa.wong_at_sugarsweet.com"
+        ],
+        "duration": null,
+        "status": "scheduled",
+        "metadata": {
+          "message_id": "011",
+          "event_type": "general",
+          "extracted_from": "email"
+        }
+      }
+    },
+    {
+      "id": "event_db088c8f",
+      "type": "delivery",
+      "attributes": {
+        "type": "delivery",
+        "label": "Re: Wedding Cake - Stevens/Martinez Wedding",
+        "delivery_id": "event_db088c8f",
+        "origin": "Unknown",
+        "destination": "Unknown",
+        "scheduled_date": "2025-10-04T15:20:00",
+        "actual_date": null,
+        "status": "scheduled",
+        "carrier": null,
+        "metadata": {
+          "message_id": "012",
+          "extracted_from": "email"
+        }
+      }
+    },
+    {
+      "id": "event_d835e807",
+      "type": "event",
+      "attributes": {
+        "type": "event",
+        "label": "Re: Sugar and Chocolate Order",
+        "name": "Re: Sugar and Chocolate Order",
+        "date": null,
+        "location": null,
+        "participants": [
+          "person_sarah.chen_at_sweethavenbakery.com"
+        ],
+        "duration": null,
+        "status": "scheduled",
+        "metadata": {
+          "message_id": "013",
+          "event_type": "pickup",
+          "extracted_from": "email"
+        }
+      }
+    }
+  ],
+  "count": 92
+}
